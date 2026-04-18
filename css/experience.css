@@ -1,0 +1,108 @@
+/* ============ EXPERIENCE SECTION ============ */
+.experience-list {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 48px;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+}
+
+/* Animated left accent bar */
+.exp-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 2px; height: 0;
+  background: var(--accent);
+  transition: height 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.exp-item:hover::before { height: 100%; }
+.exp-item:hover { padding-left: 20px; }
+
+.exp-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  padding-top: 6px;
+  opacity: 0.8;
+}
+
+.exp-role {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.exp-company {
+  color: var(--text-dim);
+  font-size: 13px;
+  margin-bottom: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.exp-desc {
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Bullet achievements list */
+.exp-achievements {
+  list-style: none;
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.exp-achievements li {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  padding-left: 18px;
+  position: relative;
+}
+.exp-achievements li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+
+/* Tech chips per role */
+.exp-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.exp-chip {
+  border: 1px solid var(--border2);
+  padding: 3px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  border-radius: 2px;
+  transition: border-color 0.3s, color 0.3s;
+}
+.exp-item:hover .exp-chip {
+  border-color: rgba(200,230,74,0.3);
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .exp-item { grid-template-columns: 1fr; gap: 8px; }
+  .exp-item:hover { padding-left: 0; }
+}

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DairyOS — Smart Herd Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/cursor.css">
+  <link rel="stylesheet" href="css/startup.css">
+</head>
+<body>
+
+<div class="cursor-follower" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ── Nav ── -->
+<nav class="sp-nav">
+  <a href="index.html" class="sp-back">← Back to Portfolio</a>
+  <div class="sp-logo">DairyOS</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:rgba(200,230,74,0.4);">IDEA REFINEMENT · NOT YET IN DEVELOPMENT</div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="sp-hero">
+  <div class="sp-hero-badge">STARTUP CONCEPT · 2026 · IDEA REFINEMENT PHASE</div>
+  <h1>DairyOS —<br><span class="hl">Smart Herd</span><br><span class="ol">Intelligence.</span></h1>
+  <p class="sp-hero-sub">
+    A real-time, zero-manual-entry monitoring platform for dairy farms with 100–500 cows.
+    Every cow wears an RFID ear tag. IoT collar sensors stream vitals continuously.
+    The platform correlates all signals and alerts the farmer before illness becomes visible —
+    catching mastitis on Day 1 instead of Day 4.
+  </p>
+  <div style="margin-top:28px;display:flex;gap:24px;flex-wrap:wrap;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(200,230,74,0.6);">TARGET · 100–500 COW FARMS</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(200,230,74,0.6);">MARKET · $2.5B · 8% CAGR</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(200,230,74,0.6);">SAVING · €180+ PER DETECTED INCIDENT</div>
+  </div>
+</section>
+
+<!-- ── Canvas Simulation ── -->
+<div class="sp-canvas-wrap">
+  <canvas id="canvas-startup"></canvas>
+  <div class="sp-canvas-label"></div>
+</div>
+
+<div class="sp-content">
+
+  <!-- 01 Problem -->
+  <section class="sp-section">
+    <div class="sp-sec-num">01 — THE PROBLEM</div>
+    <h2 class="sp-sec-title">Why Dairy Farms Are Flying Blind</h2>
+    <div class="sp-problem-grid">
+      <div class="sp-problem-card">
+        <div class="sp-pc-tag">PAIN · DETECTION TIMING</div>
+        <div class="sp-pc-title">Late Illness Detection</div>
+        <div class="sp-pc-body">Farmers detect sick cows by eye — typically day 3–4. Treatment on day 1 costs €20. By day 5 it costs €200+. A single delayed mastitis case erases a week of milk revenue from one animal.</div>
+      </div>
+      <div class="sp-problem-card">
+        <div class="sp-pc-tag">PAIN · MANUAL BURDEN</div>
+        <div class="sp-pc-title">Data Entry Fails at Scale</div>
+        <div class="sp-pc-body">At 300 cows, 30 seconds per animal = 150 minutes/day just to log one event per cow. In practice, nobody does this. Critical health signals are never recorded.</div>
+      </div>
+      <div class="sp-problem-card">
+        <div class="sp-pc-tag">MARKET GAP · FARM SIZE</div>
+        <div class="sp-pc-title">100–500 Cow Farms Underserved</div>
+        <div class="sp-pc-body">Enterprise tools (DairyComp, Afimilk) are priced for 1,000+ cow operations. Simple apps lack intelligence. The mid-scale segment has no viable precision tool.</div>
+      </div>
+      <div class="sp-problem-card">
+        <div class="sp-pc-tag">MARKET GAP · HARDWARE LOCK</div>
+        <div class="sp-pc-title">Closed Ecosystem Lock-In</div>
+        <div class="sp-pc-body">Lely, GEA, and DeLaval each lock farmers into closed ecosystems. Mixed-hardware farms — the majority — have no open intelligence layer to unify their data streams.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Physical Layer -->
+  <section class="sp-section">
+    <div class="sp-sec-num">02 — PHYSICAL LAYER</div>
+    <h2 class="sp-sec-title">What Is Installed on the Farm</h2>
+    <div class="sp-device-grid">
+      <div class="sp-device">
+        <div class="sp-device-letter">A</div>
+        <div class="sp-device-title">RFID Ear Tag</div>
+        <div class="sp-device-body">Clipped to the ear at birth. Contains a unique 12-digit ID. Passive — no battery. Powered and read when within 1–3m of a reader antenna. Permanent identity in the system.</div>
+      </div>
+      <div class="sp-device">
+        <div class="sp-device-letter">B</div>
+        <div class="sp-device-title">RFID Reader Antennas</div>
+        <div class="sp-device-body">Fixed at 4 key points: milking parlour entrance, exit, feeding station gate, barn exit. Every pass is logged with cow ID + timestamp. Zero human involvement.</div>
+      </div>
+      <div class="sp-device">
+        <div class="sp-device-letter">C</div>
+        <div class="sp-device-title">IoT Collar Sensor</div>
+        <div class="sp-device-body">Worn 24/7. Contains temperature sensor, 3-axis accelerometer (movement, lying, rumination), and BLE/LoRa radio transmitting every 5 minutes. Battery lasts 6–12 months.</div>
+      </div>
+      <div class="sp-device">
+        <div class="sp-device-letter">D</div>
+        <div class="sp-device-title">Milk Meter</div>
+        <div class="sp-device-body">Already present in most modern parlours. Measures exact volume per cow per session. Software reads the stream via API or serial. No new hardware needed.</div>
+      </div>
+      <div class="sp-device">
+        <div class="sp-device-letter">E</div>
+        <div class="sp-device-title">Weigh Platform</div>
+        <div class="sp-device-body">Flat scale embedded in the exit corridor floor. Every cow steps on it after milking. Weight logged automatically — combined with the RFID read at the same location.</div>
+      </div>
+      <div class="sp-device">
+        <div class="sp-device-letter">F</div>
+        <div class="sp-device-title">Farm Gateway</div>
+        <div class="sp-device-body">One device per barn. Receives BLE/LoRa signals from all collars in range, converts to MQTT, sends over farm WiFi or 4G to the backend. The bridge between farm and software.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Modules -->
+  <section class="sp-section">
+    <div class="sp-sec-num">03 — THREE MODULES</div>
+    <h2 class="sp-sec-title">What the Platform Tracks</h2>
+    <div class="sp-modules">
+      <div class="sp-module">
+        <div class="sp-mod-num">MODULE · 01</div>
+        <div class="sp-mod-title">Herd Management</div>
+        <div class="sp-mod-body">Animal profiles, health records, vaccination scheduling, breeding cycle tracking, weight history, EU compliance PDF export — all auto-populated from sensor events.</div>
+      </div>
+      <div class="sp-module">
+        <div class="sp-mod-num">MODULE · 02</div>
+        <div class="sp-mod-title">Milk Analytics</div>
+        <div class="sp-mod-body">Per-cow yield per session, 30-day rolling charts, herd totals, underperformer flagging, revenue forecasting, Wood's lactation curve modelling per animal.</div>
+      </div>
+      <div class="sp-module">
+        <div class="sp-mod-num">MODULE · 03</div>
+        <div class="sp-mod-title">IoT Health Monitoring</div>
+        <div class="sp-mod-body">Temperature (baseline personalised per cow after 14 days), movement/steps, rumination minutes, lying duration — each with individual thresholds and anomaly flags.</div>
+      </div>
+    </div>
+    <div class="sp-differentiator">
+      <div class="sp-diff-label">KEY DIFFERENTIATOR</div>
+      <div class="sp-diff-body">
+        <strong style="color:var(--accent)">Cross-module correlation engine</strong> — milk drop + fever spike + reduced movement = mastitis alert on day 1. No single-signal system catches this alone. This is the platform's core intelligence advantage over every existing tool.
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Intelligence -->
+  <section class="sp-section">
+    <div class="sp-sec-num">04 — DISEASE PATTERNS</div>
+    <h2 class="sp-sec-title">What the Correlation Engine Detects</h2>
+    <div class="sp-phases">
+      <div class="sp-phase">
+        <div class="sp-phase-num"><div class="sp-phase-tag">MASTITIS</div><div class="sp-phase-weeks">Most common</div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">Milk drop + fever + reduced movement</div><div class="sp-phase-desc">Common in early lactation. Milk yield falls 20–40%, temperature spikes above 39.5°C, activity drops. Cross-signal combination detected Day 1 — treatment cost €20 vs €200+ on Day 5.</div></div>
+      </div>
+      <div class="sp-phase">
+        <div class="sp-phase-num"><div class="sp-phase-tag">HEAT STRESS</div><div class="sp-phase-weeks">Summer peak</div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">High temp + high movement + reduced milk</div><div class="sp-phase-desc">Peaks in summer afternoons. Body temperature elevated, restless movement spike, milk yield drops. Triggers cooling system alert or schedule change recommendation.</div></div>
+      </div>
+      <div class="sp-phase">
+        <div class="sp-phase-num"><div class="sp-phase-tag">LAMENESS</div><div class="sp-phase-weeks">Gradual onset</div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">Reduced movement + long lying + unchanged milk</div><div class="sp-phase-desc">Subtle early signal — cow lies more than usual, step count drops, but milk yield not yet affected. Combined pattern detects lameness weeks before it becomes visually obvious.</div></div>
+      </div>
+      <div class="sp-phase">
+        <div class="sp-phase-num"><div class="sp-phase-tag">OESTRUS</div><div class="sp-phase-weeks">Breeding signal</div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">Increased movement + reduced milk + reduced rumination</div><div class="sp-phase-desc">A breeding opportunity, not an illness. Movement spike of 60%+ above baseline with concurrent milk and rumination drop. Farmer notified to arrange insemination at optimal time.</div></div>
+      </div>
+      <div class="sp-phase">
+        <div class="sp-phase-num"><div class="sp-phase-tag">KETOSIS</div><div class="sp-phase-weeks">Post-calving</div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">Reduced appetite + reduced milk + low movement</div><div class="sp-phase-desc">Post-calving metabolic issue. Feed consumption drops, milk yield declines, activity low. System cross-checks calving date in profile to prioritise alert for recently calved cows.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Dashboard mockup -->
+  <section class="sp-section">
+    <div class="sp-sec-num">05 — DASHBOARD</div>
+    <h2 class="sp-sec-title">What the Farm Manager Sees</h2>
+    <div class="sp-dash-mockup">
+      <!-- Nav -->
+      <div class="sdm-nav">
+        <span class="sdm-logo">DairyOS</span>
+        <div class="sdm-nav-items">
+          <span class="sdm-nav-item active">Overview</span>
+          <span class="sdm-nav-item">Alerts</span>
+          <span class="sdm-nav-item">Milk</span>
+          <span class="sdm-nav-item">Reports</span>
+          <span class="sdm-nav-item">Map</span>
+        </div>
+        <div class="sdm-alert-badge">🔔 <span class="sdm-badge-num">1</span></div>
+      </div>
+      <!-- Stats -->
+      <div class="sdm-stats">
+        <div class="sdm-stat"><div class="sdm-stat-val">247</div><div class="sdm-stat-lbl">TOTAL COWS</div></div>
+        <div class="sdm-stat"><div class="sdm-stat-val" style="color:#4ae64a">239</div><div class="sdm-stat-lbl">HEALTHY</div></div>
+        <div class="sdm-stat"><div class="sdm-stat-val" style="color:#ffb340">7</div><div class="sdm-stat-lbl">ON WATCH</div></div>
+        <div class="sdm-stat"><div class="sdm-stat-val" style="color:#ff4040">1</div><div class="sdm-stat-lbl">RED ALERT</div></div>
+        <div class="sdm-stat"><div class="sdm-stat-val" style="color:#4ab4e6">2,847L</div><div class="sdm-stat-lbl">TODAY'S YIELD</div></div>
+        <div class="sdm-stat"><div class="sdm-stat-val">€3,415</div><div class="sdm-stat-lbl">REVENUE EST.</div></div>
+      </div>
+      <!-- Alert banner -->
+      <div class="sdm-alert-banner">
+        <span class="sdm-alert-icon">🚨</span>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#ff4040">RED ALERT — Bella #847 — Possible Mastitis</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">Fever 39.8°C · Milk −32% · Low movement · Detected 07:14 · Confidence 87%</div>
+        </div>
+        <button class="sdm-ack-btn">Acknowledge →</button>
+      </div>
+      <!-- Cow grid -->
+      <div class="sdm-cow-grid">
+        <div class="sdm-cow sdm-cow-red">
+          <div class="sdm-cow-dot" style="background:#ff4040;box-shadow:0 0 6px #ff4040"></div>
+          <div class="sdm-cow-id">#847</div>
+          <div class="sdm-cow-name">Bella</div>
+          <div class="sdm-cow-temp" style="color:#ff4040">39.8°C</div>
+          <div class="sdm-cow-milk">16.2L</div>
+          <div class="sdm-cow-status" style="color:#ff4040;border-color:#ff404044">ALERT</div>
+        </div>
+        <div class="sdm-cow">
+          <div class="sdm-cow-dot" style="background:#ffb340"></div>
+          <div class="sdm-cow-id">#445</div>
+          <div class="sdm-cow-name">Flora</div>
+          <div class="sdm-cow-temp" style="color:#ffb340">39.1°C</div>
+          <div class="sdm-cow-milk">19.4L</div>
+          <div class="sdm-cow-status" style="color:#ffb340;border-color:#ffb34044">WATCH</div>
+        </div>
+        <div class="sdm-cow sdm-cow-ok">
+          <div class="sdm-cow-dot" style="background:#4ae64a"></div>
+          <div class="sdm-cow-id">#203</div>
+          <div class="sdm-cow-name">Daisy</div>
+          <div class="sdm-cow-temp">38.7°C</div>
+          <div class="sdm-cow-milk">24.1L</div>
+          <div class="sdm-cow-status">OK</div>
+        </div>
+        <div class="sdm-cow sdm-cow-ok">
+          <div class="sdm-cow-dot" style="background:#4ae64a"></div>
+          <div class="sdm-cow-id">#091</div>
+          <div class="sdm-cow-name">Rosie</div>
+          <div class="sdm-cow-temp">38.5°C</div>
+          <div class="sdm-cow-milk">22.8L</div>
+          <div class="sdm-cow-status">OK</div>
+        </div>
+        <div class="sdm-cow sdm-cow-ok">
+          <div class="sdm-cow-dot" style="background:#4ae64a"></div>
+          <div class="sdm-cow-id">#312</div>
+          <div class="sdm-cow-name">Molly</div>
+          <div class="sdm-cow-temp">38.9°C</div>
+          <div class="sdm-cow-milk">23.7L</div>
+          <div class="sdm-cow-status">OK</div>
+        </div>
+        <div class="sdm-cow sdm-cow-ok">
+          <div class="sdm-cow-dot" style="background:#4ae64a"></div>
+          <div class="sdm-cow-id">#534</div>
+          <div class="sdm-cow-name">Heidi</div>
+          <div class="sdm-cow-temp">38.4°C</div>
+          <div class="sdm-cow-milk">25.2L</div>
+          <div class="sdm-cow-status">OK</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Tech Stack -->
+  <section class="sp-section">
+    <div class="sp-sec-num">06 — TECH STACK</div>
+    <h2 class="sp-sec-title">Every Technology and What It Does</h2>
+    <div class="sp-tech-stack">
+      <div class="sp-tech-col">
+        <div class="sp-tech-col-title">DATA COLLECTION</div>
+        <div class="sp-tech-item">MQTT — Mosquitto broker</div>
+        <div class="sp-tech-item">LoRaWAN / BLE radio</div>
+        <div class="sp-tech-item">RFID TCP/IP reader</div>
+        <div class="sp-tech-item">Milk meter serial/API</div>
+      </div>
+      <div class="sp-tech-col">
+        <div class="sp-tech-col-title">PROCESSING</div>
+        <div class="sp-tech-item">Python + FastAPI</div>
+        <div class="sp-tech-item">TimescaleDB extension</div>
+        <div class="sp-tech-item">Anomaly detection engine</div>
+        <div class="sp-tech-item">Correlation model</div>
+      </div>
+      <div class="sp-tech-col">
+        <div class="sp-tech-col-title">APPLICATION</div>
+        <div class="sp-tech-item">React + Recharts dashboard</div>
+        <div class="sp-tech-item">Node.js + Express API</div>
+        <div class="sp-tech-item">Socket.io WebSocket</div>
+        <div class="sp-tech-item">PostgreSQL unified store</div>
+      </div>
+      <div class="sp-tech-col">
+        <div class="sp-tech-col-title">DELIVERY</div>
+        <div class="sp-tech-item">Twilio — WhatsApp bot</div>
+        <div class="sp-tech-item">Firebase FCM push</div>
+        <div class="sp-tech-item">PDF report generation</div>
+        <div class="sp-tech-item">Docker Compose deploy</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Status -->
+  <section class="sp-section">
+    <div class="sp-sec-num">07 — CURRENT STATUS</div>
+    <h2 class="sp-sec-title">Where This Is Right Now</h2>
+    <div class="sp-status-banner">
+      <div class="sp-status-dot"></div>
+      <div>
+        <div style="font-size:15px;font-weight:700;margin-bottom:8px">Idea Refinement Phase — Not Yet in Development</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.8">
+          This concept is still being refined — researching the market, talking to farmers, validating assumptions, and strengthening the research questions before committing to build.
+          The SoundHooves project at Uni. Kassel gave direct hands-on experience with the physical farm hardware layer (RFID, RS-232, RPi.GPIO) that underpins this idea.
+          The next step is finding a research supervisor or farm partner to formalise this as a thesis or student research project.
+        </div>
+      </div>
+    </div>
+    <div class="sp-phases" style="margin-top:2px">
+      <div class="sp-phase">
+        <div class="sp-phase-num"><div class="sp-phase-tag" style="color:var(--accent)">PHASE 1</div><div class="sp-phase-weeks"></div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">Foundation — Herd Management Core</div><div class="sp-phase-desc">Animal profiles, health records, vaccination scheduling, alert engine, basic dashboard. Deployable MVP.</div></div>
+      </div>
+      <div class="sp-phase">
+        <div class="sp-phase-num"><div class="sp-phase-tag">PHASE 2</div><div class="sp-phase-weeks"></div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">Analytics — Milk Production Module</div><div class="sp-phase-desc">Per-cow yield logging (simulated + real meter integration), trend charts, revenue forecasting, underperformer flags.</div></div>
+      </div>
+      <div class="sp-phase">
+        <div class="sp-phase-num"><div class="sp-phase-tag">PHASE 3</div><div class="sp-phase-weeks"></div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">Intelligence — IoT Pipeline and Anomaly Detection</div><div class="sp-phase-desc">MQTT pipeline, simulated sensor data, multi-signal correlation model, WhatsApp alert bot. Real hardware integration if farm access secured.</div></div>
+      </div>
+      <div class="sp-phase">
+        <div class="sp-phase-num"><div class="sp-phase-tag">PHASE 4</div><div class="sp-phase-weeks"></div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">Validation — Pilot Farm Deployment</div><div class="sp-phase-desc">Deploy to one real farm (university research farm or local partner), collect real data, measure detection accuracy vs manual observation.</div></div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /sp-content -->
+
+<!-- CTA -->
+<section class="sp-cta">
+  <h2>Interested in<br><span class="hl">Collaborating?</span></h2>
+  <p>Looking for a research supervisor, farm pilot partner, or anyone passionate about making dairy farming smarter. This idea needs the right people to become real.</p>
+  <div class="sp-cta-btns">
+    <a href="mailto:gowthamu1622@gmail.com" class="sp-cta-btn solid">Get in Touch →</a>
+    <a href="index.html" class="sp-cta-btn outline">← Back to Portfolio</a>
+  </div>
+</section>
+
+<footer style="padding:24px 64px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,0.25);text-transform:uppercase;flex-wrap:wrap;gap:12px;">
+  <span>© 2026 <span style="color:var(--accent)">Gowtham Uppalapati</span></span>
+  <span>DairyOS — Concept · Idea Refinement Phase</span>
+  <span>Kassel, Germany</span>
+</footer>
+
+<script src="js/cursor.js"></script>
+<script src="js/startup-visual.js"></script>
+</body>
+</html>

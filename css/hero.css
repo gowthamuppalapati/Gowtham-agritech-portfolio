@@ -1,0 +1,254 @@
+/* ============ HERO — Text LEFT | Natural Photo RIGHT ============ */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0;          /* padding lives inside each column */
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* ══════════════════════════════════════════
+   LEFT — Text Column
+══════════════════════════════════════════ */
+.hero-text {
+  flex: 0 0 47%;          /* exactly 47% of screen width */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 56px 80px 80px;  /* top | right(gap) | bottom | left(edge) */
+  z-index: 3;
+}
+
+/* Availability badge */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(200, 230, 74, 0.06);
+  border: 1px solid rgba(200, 230, 74, 0.2);
+  padding: 8px 18px;
+  border-radius: 40px;
+  margin-bottom: 28px;
+  width: fit-content;
+}
+.hero-badge .badge-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse {
+  0%,100% { box-shadow: 0 0 6px var(--accent); }
+  50%      { box-shadow: 0 0 18px var(--accent); }
+}
+.hero-badge .badge-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Label above title */
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.8;
+}
+.hero-tag::before {
+  content: '';
+  width: 36px; height: 1px;
+  background: var(--accent);
+}
+
+/* ── 3D Title ── */
+.hero-3d-title {
+  font-size: clamp(48px, 6.5vw, 92px);
+  font-weight: 700;
+  line-height: 0.93;
+  letter-spacing: -3px;
+  margin-bottom: 30px;
+  perspective: 700px;
+  transform-style: preserve-3d;
+}
+
+.title-line          { display: block; }
+.title-line.outline  {
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.9);
+  color: transparent;
+}
+.title-line.accent-line {
+  color: var(--accent);
+  text-shadow: 0 0 60px rgba(200,230,74,0.25);
+}
+.title-line.solid    { color: var(--text); }
+
+/* Description */
+.hero-desc {
+  font-size: 15px;
+  color: var(--text-dim);
+  max-width: 460px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  border-left: 2px solid rgba(200,230,74,0.3);
+  padding-left: 20px;
+}
+
+/* CTA Buttons */
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 36px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  cursor: none;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #000;
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(200,230,74,0.25);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* ══════════════════════════════════════════
+   RIGHT — Photo (natural, frameless)
+══════════════════════════════════════════ */
+.hero-photo-wrap {
+  flex: 0 0 53%;          /* exactly 53% of screen width — fills the rest */
+  height: 100vh;
+  max-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  align-self: stretch;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;   /* keep face in frame */
+  display: block;
+  /* Subtle contrast boost to pop on dark background */
+  filter: contrast(1.06) brightness(0.97);
+}
+
+/* Seamless edge fades — photo dissolves INTO the dark background */
+.hero-photo-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    /* Strong bottom fade — blends into page */
+    linear-gradient(to top,
+      rgba(0,0,0,1)    0%,
+      rgba(0,0,0,0.55) 22%,
+      rgba(0,0,0,0)    42%),
+    /* Left edge fade — merges with text column */
+    linear-gradient(to right,
+      rgba(0,0,0,0.85) 0%,
+      rgba(0,0,0,0.3)  18%,
+      rgba(0,0,0,0)    38%),
+    /* Top edge — blends into nav area */
+    linear-gradient(to bottom,
+      rgba(0,0,0,0.6)  0%,
+      rgba(0,0,0,0)    20%),
+    /* Right edge — soft fade */
+    linear-gradient(to left,
+      rgba(0,0,0,0.3)  0%,
+      rgba(0,0,0,0)    15%);
+}
+
+/* Scroll-down hint */
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 100px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.35;
+}
+.hero-scroll-hint span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.scroll-arrow-h {
+  width: 40px; height: 1px;
+  background: linear-gradient(to right, var(--text-dim), transparent);
+  animation: arrowPulse 2s ease-in-out infinite;
+}
+@keyframes arrowPulse {
+  0%,100% { transform: scaleX(1);   opacity: 0.4; }
+  50%      { transform: scaleX(1.3); opacity: 1;   }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .hero {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .hero-text {
+    flex: none;
+    width: 100%;
+    padding: 48px 40px 60px;
+    align-items: flex-start;
+  }
+  .hero-photo-wrap {
+    flex: none;
+    width: 100%;
+    height: 60vw;
+    max-height: 420px;
+  }
+  .hero-scroll-hint { left: 40px; }
+}
+@media (max-width: 640px) {
+  .hero-photo-wrap { height: 75vw; max-height: 320px; }
+  .hero-text { padding: 36px 24px 50px; }
+  .hero-3d-title { letter-spacing: -2px; }
+}

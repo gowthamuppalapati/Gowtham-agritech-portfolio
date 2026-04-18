@@ -1,0 +1,53 @@
+/* ============ BARCODE PATTERN SECTION ============ */
+.barcode-section {
+  padding: 80px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.barcode-pattern {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  height: 180px;
+  cursor: pointer;
+}
+.barcode-bar {
+  background: var(--text);
+  border-radius: 1px;
+  transition: opacity 0.3s, background 0.3s, height 0.3s;
+}
+.barcode-pattern:hover .barcode-bar {
+  opacity: 0.5;
+  background: var(--accent);
+}
+
+.barcode-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-align: center;
+  margin-top: 12px;
+}
+
+.barcode-text {
+  font-size: clamp(16px, 2.5vw, 28px);
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  white-space: nowrap;
+  line-height: 1.6;
+}
+.barcode-text .hl { color: var(--accent); }
+
+@media (max-width: 768px) {
+  .barcode-section { gap: 40px; }
+  .barcode-text { transform: rotate(0deg); text-align: center; }
+}

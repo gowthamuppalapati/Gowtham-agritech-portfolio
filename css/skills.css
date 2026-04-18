@@ -1,0 +1,143 @@
+/* ============================================================
+   SKILLS.CSS — Skills & Expertise
+   Alternating rows with canvas visuals (mirrors projects layout)
+   ============================================================ */
+
+#skills { padding: 100px 0 0; }
+
+/* ── Skills List ── */
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 64px;
+}
+
+/* ── Single Skill Row ── */
+.skill-row {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: border-color 0.4s;
+}
+.skill-row:hover { border-color: rgba(200,230,74,0.2); }
+
+/* Flip */
+.skill-row.flip { grid-template-columns: 54% 46%; }
+.skill-row.flip .skill-row-visual { order: 2; }
+.skill-row.flip .skill-row-info   { order: 1; }
+
+/* ── Visual Panel ── */
+.skill-row-visual {
+  position: relative;
+  overflow: hidden;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skill-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Watermark number */
+.skill-row .visual-number {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 72px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.03);
+  line-height: 1;
+  user-select: none;
+  transition: color 0.5s;
+  pointer-events: none;
+}
+.skill-row:hover .visual-number { color: rgba(200,230,74,0.06); }
+
+/* ── Info Panel ── */
+.skill-row-info {
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--surface);
+  position: relative;
+}
+
+/* Top accent line on hover */
+.skill-row-info::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--accent);
+  transition: width 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.skill-row:hover .skill-row-info::before { width: 100%; }
+
+/* Domain number badge */
+.skillrow-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  opacity: 0.7;
+  margin-bottom: 14px;
+}
+
+/* Domain title */
+.skillrow-title {
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+.skillrow-title .hl { color: var(--accent); }
+
+/* Skill chips */
+.skillrow-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skillrow-chip {
+  background: rgba(200,230,74,0.05);
+  border: 1px solid rgba(200,230,74,0.14);
+  padding: 6px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  color: var(--text-mid);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.skill-row:hover .skillrow-chip {
+  background: rgba(200,230,74,0.09);
+  color: rgba(255,255,255,0.75);
+  border-color: rgba(200,230,74,0.22);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  #skills { padding: 80px 0 0; }
+  .skill-row,
+  .skill-row.flip { grid-template-columns: 1fr; }
+  .skill-row.flip .skill-row-visual { order: 1; }
+  .skill-row.flip .skill-row-info   { order: 2; }
+  .skill-row-visual { min-height: 240px; }
+  .skill-row-info   { padding: 36px 40px; }
+}
+@media (max-width: 640px) {
+  .skill-row-info { padding: 28px 24px; }
+  .skill-row-visual { min-height: 200px; }
+}

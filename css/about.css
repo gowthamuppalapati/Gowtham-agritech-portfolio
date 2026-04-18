@@ -1,0 +1,336 @@
+/* ============================================================
+   ABOUT.CSS — Professional Summary Section
+   3D perspective cards + bold headline typography
+   ============================================================ */
+
+.about-section {
+  padding: 100px 80px 110px;
+  position: relative;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* Subtle perspective dot grid background */
+.about-section::before {
+  content: '';
+  position: absolute;
+  inset: -40% 0;
+  background-image:
+    radial-gradient(circle, rgba(200,230,74,0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(600px) rotateX(25deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HEADLINE ── */
+.about-headline {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.about-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+  display: block;
+}
+
+/* Large 3D perspective title */
+.about-title {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+  display: inline-block;
+  /* 3D lean-forward effect */
+  transform: perspective(900px) rotateX(6deg);
+  transform-origin: center bottom;
+  transition: transform 0.5s ease;
+}
+.about-title:hover {
+  transform: perspective(900px) rotateX(0deg);
+}
+.about-title .hl { color: var(--accent); }
+.about-title .outline {
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.7);
+  color: transparent;
+}
+
+.about-tagline {
+  font-size: 15px;
+  color: var(--text-dim);
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+.about-tagline strong {
+  color: var(--text-mid);
+  font-weight: 500;
+}
+
+/* ── 3D CARDS GRID ── */
+.about-cards {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr 1fr;
+  gap: 16px;
+  perspective: 1600px;
+  perspective-origin: 50% 35%;
+  margin-bottom: 16px;
+}
+
+/* Base card */
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+  cursor: default;
+}
+
+/* Shimmer line at top on hover */
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--accent);
+  transition: width 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.about-card:hover::before { width: 100%; }
+
+/* 3D tilt — left card leans right */
+.about-card:nth-child(1) {
+  transform: rotateY(8deg) translateX(12px);
+}
+/* Center card is elevated toward viewer */
+.about-card:nth-child(2) {
+  transform: translateZ(30px) scale(1.02);
+  border-color: rgba(200,230,74,0.25);
+}
+/* Right card leans left */
+.about-card:nth-child(3) {
+  transform: rotateY(-8deg) translateX(-12px);
+}
+
+/* Hover — all cards come flat & forward */
+.about-card:hover {
+  transform: rotateY(0deg) translateZ(40px) scale(1.03) !important;
+  border-color: rgba(200,230,74,0.4);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(200,230,74,0.08);
+  z-index: 10;
+}
+
+/* Card inner glow */
+.about-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(200,230,74,0.05) 0%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.about-card:hover::after { opacity: 1; }
+
+/* Card icon */
+.card-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* Card category label */
+.card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  opacity: 0.8;
+}
+
+/* Card title */
+.card-title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+/* Card body text */
+.card-body {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+/* Card chips */
+.card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+.card-chip {
+  background: rgba(200,230,74,0.06);
+  border: 1px solid rgba(200,230,74,0.18);
+  padding: 4px 11px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--accent);
+  border-radius: 2px;
+  transition: background 0.3s;
+}
+.about-card:hover .card-chip {
+  background: rgba(200,230,74,0.12);
+}
+
+/* ── FEATURED (center) CARD extras ── */
+.card-featured {
+  background: linear-gradient(135deg, #0a110200, #0d1a0300);
+}
+
+.card-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(200,230,74,0.08);
+  border: 1px solid rgba(200,230,74,0.3);
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+}
+.active-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: activePulse 1.8s ease-in-out infinite;
+}
+@keyframes activePulse {
+  0%,100% { opacity: 1; box-shadow: 0 0 6px var(--accent); }
+  50%      { opacity: 0.6; box-shadow: 0 0 16px var(--accent); }
+}
+.active-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Tech row inside featured card */
+.tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 14px;
+}
+.tech-tag {
+  background: var(--border);
+  border: 1px solid var(--border2);
+  padding: 3px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+  border-radius: 2px;
+}
+
+/* ── SKILL BARS inside tech card ── */
+.skill-bar-row {
+  margin-bottom: 14px;
+}
+.skill-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--text-mid);
+  margin-bottom: 5px;
+}
+.skill-bar-track {
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+  border-radius: 1px;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--green-dark), var(--accent));
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.16,1,0.3,1);
+  border-radius: 1px;
+}
+
+/* ── BOTTOM CREDENTIALS STRIP ── */
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 16px;
+}
+.about-fact {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.3s, background 0.3s;
+}
+.about-fact:hover {
+  border-color: rgba(200,230,74,0.2);
+  background: rgba(200,230,74,0.02);
+}
+.fact-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.fact-text strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  margin-bottom: 2px;
+}
+.fact-text span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .about-section { padding: 80px 40px; }
+  .about-cards { grid-template-columns: 1fr; perspective: none; }
+  .about-card { transform: none !important; }
+  .about-card:hover { transform: translateY(-4px) !important; }
+  .about-facts { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .about-section { padding: 60px 24px; }
+  .about-facts { grid-template-columns: 1fr; }
+  .about-title { transform: none; }
+}
