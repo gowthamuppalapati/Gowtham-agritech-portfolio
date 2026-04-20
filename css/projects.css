@@ -50,176 +50,27 @@
   display: block;
 }
 
-/* Visual overlay — project number watermark */
-.visual-number {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 80px;
-  font-weight: 700;
-  color: rgba(255,255,255,0.03);
-  line-height: 1;
-  user-select: none;
-  transition: color 0.5s;
-}
-.project-item:hover .visual-number { color: rgba(200,230,74,0.06); }
-
-/* ── Info Panel ── */
+/* ── Project Info Panel (left or right) ── */
 .project-info {
-  padding: 56px 64px;
+  padding: 40px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  background: var(--surface);
-  position: relative;
+  gap: 24px;
 }
 
-/* Top accent line on hover */
-.project-info::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 0; height: 2px;
-  background: var(--accent);
-  transition: width 0.6s cubic-bezier(0.16,1,0.3,1);
-}
-.project-item:hover .project-info::before { width: 100%; }
-
-/* Project number badge */
-.proj-number {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: var(--accent);
-  opacity: 0.7;
-  margin-bottom: 12px;
-}
-
-/* Tech stack row */
-.proj-tech-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 20px;
-}
-.proj-tech {
-  background: rgba(200,230,74,0.06);
-  border: 1px solid rgba(200,230,74,0.15);
-  padding: 4px 12px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: var(--accent);
-  border-radius: 2px;
-  transition: background 0.3s;
-}
-.project-item:hover .proj-tech { background: rgba(200,230,74,0.1); }
-
-/* Project title */
-.proj-title {
-  font-size: clamp(22px, 2.5vw, 32px);
+.project-info h2 {
+  font-size: clamp(18px, 2.5vw, 24px);
   font-weight: 700;
-  letter-spacing: -1px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
   line-height: 1.2;
-  margin-bottom: 16px;
 }
-.proj-title .hl { color: var(--accent); }
 
-/* Short desc */
-.proj-desc {
-  font-size: 13px;
+.project-description {
+  font-size: clamp(14px, 1.5vw, 18px);
+  line-height: 1.6;
   color: var(--text-dim);
-  line-height: 1.75;
-  margin-bottom: 24px;
-  max-width: 460px;
-}
-
-/* Key achievements */
-.proj-achievements {
-  list-style: none;
   margin-bottom: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.proj-achievements li {
-  font-size: 12px;
-  color: var(--text-dim);
-  line-height: 1.55;
-  padding-left: 20px;
-  position: relative;
-}
-.proj-achievements li::before {
-  content: '→';
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
 }
 
-/* Inline code inside achievements */
-.proj-achievements code {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  color: var(--accent);
-  background: rgba(200,230,74,0.08);
-  border: 1px solid rgba(200,230,74,0.18);
-  padding: 1px 5px;
-  border-radius: 2px;
-}
-
-/* Action links */
-.proj-links {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.proj-btn {
-  padding: 11px 28px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: 1px solid rgba(200,230,74,0.3);
-  color: var(--accent);
-  background: transparent;
-  transition: all 0.35s;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.proj-btn:hover {
-  background: var(--accent);
-  color: #000;
-  border-color: var(--accent);
-}
-
-.proj-tag-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 1024px) {
-  .section-header { padding: 0 40px; }
-  .project-item,
-  .project-item.flip { grid-template-columns: 1fr; }
-  .project-item.flip .project-visual { order: 1; }
-  .project-item.flip .project-info   { order: 2; }
-  .project-visual { min-height: 300px; }
-  .project-info   { padding: 40px; }
-}
-@media (max-width: 640px) {
-  #projects { padding: 60px 0; }
-  .section-header { padding: 0 24px; }
-  .project-info { padding: 32px 24px; }
-  .project-visual { min-height: 240px; }
-}
+/* Removed View Code button */
