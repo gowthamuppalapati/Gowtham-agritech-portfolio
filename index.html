@@ -387,6 +387,43 @@
           </div>
         </div>
 
+        <!-- ── PROJECT 4: Virtual Fencing ── -->
+        <div class="project-item flip reveal">
+          <div class="project-visual">
+            <canvas id="canvas-proj-4" class="project-canvas"></canvas>
+            <span class="visual-number">04</span>
+          </div>
+          <div class="project-info">
+            <div class="proj-number">PROJECT · 04</div>
+            <div class="proj-tech-row">
+              <span class="proj-tech">Python</span>
+              <span class="proj-tech">Shapely</span>
+              <span class="proj-tech">FastAPI</span>
+              <span class="proj-tech">NumPy</span>
+              <span class="proj-tech">Q-Learning</span>
+              <span class="proj-tech">Matplotlib</span>
+            </div>
+            <h3 class="proj-title">Virtual Fencing —<br><span class="hl">GPS Cue Containment</span></h3>
+            <p class="proj-desc">
+              A simulation of the GPS-collar containment technology used by Nofence, Halter, and
+              CSIRO's eShepherd — keeping livestock inside a virtual boundary with audio cues
+              instead of physical wire. Models animal locomotion, predictive boundary-crossing,
+              and per-animal cue learning, with a reinforcement-learning agent that personalizes
+              warning timing — all wired into a live dashboard with a natural-language herd assistant.
+            </p>
+            <ul class="proj-achievements">
+              <li>Implemented ray-casting boundary-crossing prediction with Shapely — the cue controller warns animals based on where they're heading, not just where they currently are</li>
+              <li>Modeled cue response as a logistic function of a learned "training level" and per-animal sensitivity, grounded in published cue-response research, with learning that reinforces on stimulus exposure and decays without reinforcement</li>
+              <li>Built a contextual bandit (Q-learning) that personalizes each animal's audio warning lead time by training level — the learned policy resolved 91.5% of approaches by audio alone vs. an 88.6% fixed-threshold baseline across 10 evaluation herds, cutting stimulus events from 263 to 223</li>
+              <li>Shipped a live FastAPI dashboard — click-to-draw fence boundaries, a real-time herd map, and a rule-based natural-language assistant answering plain-English questions about the herd, built as a drop-in swap for a real LLM call later</li>
+            </ul>
+            <div class="proj-links">
+              <a href="#" class="proj-btn">View Code →</a>
+              <span class="proj-tag-label">// Personal R&amp;D · Simulation + RL</span>
+            </div>
+          </div>
+        </div>
+
       </div><!-- /projects-list -->
     </section>
 

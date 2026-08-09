@@ -722,12 +722,192 @@
     return () => cancelAnimationFrame(raf);
   }
 
+  /* ────────────────────────────────────────────────────
+     VISUAL 4 — Virtual Fencing GPS Cue Simulation
+     Shows: pasture boundary, animals with correlated
+     random walk, audio/stimulus cue escalation, live
+     per-animal training bars + herd stats
+  ──────────────────────────────────────────────────── */
+  function initVisual4(canvas) {
+    let { ctx, w, h } = dpr(canvas);
+    let raf;
+
+    // Real fence shape (0,0)-(200,20)-(180,150)-(60,140)-(0,90), scaled to canvas
+    const marginX = w * 0.06, marginY = h * 0.14;
+    const fenceW = w * 0.58, fenceH = h * 0.72;
+    const rawPts = [[0, 0], [200, 20], [180, 150], [60, 140], [0, 90]];
+    const maxX = 200, maxY = 150;
+    const fencePts = rawPts.map(([x, y]) => [
+      marginX + (x / maxX) * fenceW,
+      marginY + (1 - y / maxY) * fenceH,
+    ]);
+    const centroid = [
+      fencePts.reduce((s, p) => s + p[0], 0) / fencePts.length,
+      fencePts.reduce((s, p) => s + p[1], 0) / fencePts.length,
+    ];
+
+    const animals = Array.from({ length: 5 }, () => ({
+      x: marginX + fenceW * (0.3 + Math.random() * 0.4),
+      y: marginY + fenceH * (0.3 + Math.random() * 0.4),
+      heading: Math.random() * Math.PI * 2,
+      speed: 0.5 + Math.random() * 0.3,
+      training: 0.1 + Math.random() * 0.1,
+      cues: 0, stimuli: 0,
+      cueFlash: 0, cueType: 'none',
+      trail: [],
+    }));
+
+    function pointInPolygon(x, y, pts) {
+      let inside = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const [xi, yi] = pts[i], [xj, yj] = pts[j];
+        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+
+    function distToEdge(x, y, pts) {
+      let min = Infinity;
+      for (let i = 0; i < pts.length; i++) {
+        const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length];
+        const dx = x2 - x1, dy = y2 - y1;
+        const len2 = dx * dx + dy * dy;
+        let tt = len2 ? ((x - x1) * dx + (y - y1) * dy) / len2 : 0;
+        tt = Math.max(0, Math.min(1, tt));
+        const d = Math.hypot(x - (x1 + tt * dx), y - (y1 + tt * dy));
+        if (d < min) min = d;
+      }
+      return min;
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#040804';
+      ctx.fillRect(0, 0, w, h);
+
+      // Fence polygon
+      ctx.strokeStyle = 'rgba(200,230,74,0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      fencePts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(200,230,74,0.03)';
+      ctx.fill();
+
+      animals.forEach(a => {
+        a.heading += (Math.random() - 0.5) * 0.25;
+        const inside = pointInPolygon(a.x, a.y, fencePts);
+        const dist = distToEdge(a.x, a.y, fencePts);
+        const nearBoundary = !inside || dist < 14;
+
+        if (nearBoundary) {
+          a.heading = Math.atan2(centroid[1] - a.y, centroid[0] - a.x);
+          if (a.cueFlash <= 0) {
+            if (!inside || dist < 5) {
+              a.cueType = 'stimulus'; a.stimuli++;
+              a.training = Math.min(1, a.training + 0.06);
+            } else {
+              a.cueType = 'audio'; a.cues++;
+              if (Math.random() < a.training + 0.3) a.training = Math.min(1, a.training + 0.02);
+            }
+            a.cueFlash = 25;
+          }
+        } else {
+          a.training = Math.max(0, a.training - 0.0003);
+        }
+        if (a.cueFlash > 0) a.cueFlash--;
+
+        a.x += Math.cos(a.heading) * a.speed;
+        a.y += Math.sin(a.heading) * a.speed;
+        a.trail.push([a.x, a.y]);
+        if (a.trail.length > 40) a.trail.shift();
+      });
+
+      animals.forEach(a => {
+        ctx.strokeStyle = 'rgba(200,230,74,0.12)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        a.trail.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+        ctx.stroke();
+      });
+
+      animals.forEach(a => {
+        if (a.cueFlash > 0) {
+          const isStim = a.cueType === 'stimulus';
+          const p = a.cueFlash / 25;
+          ctx.strokeStyle = (isStim ? 'rgba(255,60,60,' : 'rgba(255,200,50,') + (p * 0.8) + ')';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, 6 + (1 - p) * 14, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = ACCENT;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Right data panel — herd registry
+      const panX = marginX + fenceW + 14, panW = w - panX - 8;
+      ctx.fillStyle = 'rgba(200,230,74,0.02)';
+      ctx.strokeStyle = 'rgba(200,230,74,0.1)';
+      ctx.lineWidth = 1;
+      ctx.fillRect(panX, h * 0.14, panW, h * 0.72);
+      ctx.strokeRect(panX, h * 0.14, panW, h * 0.72);
+
+      let py = h * 0.14 + 16;
+      ctx.fillStyle = ACCENT; ctx.font = 'bold 7px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+      ctx.fillText('HERD REGISTRY', panX + 6, py); py += 12;
+      ctx.strokeStyle = 'rgba(200,230,74,0.1)';
+      ctx.beginPath(); ctx.moveTo(panX, py - 4); ctx.lineTo(panX + panW, py - 4); ctx.stroke();
+      py += 4;
+
+      let totalAudio = 0, totalStim = 0;
+      animals.forEach((a, i) => {
+        ctx.fillStyle = 'rgba(200,230,74,0.5)'; ctx.font = '6px JetBrains Mono, monospace';
+        ctx.fillText(`animal_${i}`, panX + 6, py);
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fillRect(panX + 6, py + 3, panW - 20, 4);
+        ctx.fillStyle = a.cueFlash > 0 && a.cueType === 'stimulus' ? 'rgba(255,60,60,0.8)' : ACCENT;
+        ctx.fillRect(panX + 6, py + 3, (panW - 20) * a.training, 4);
+        py += 14;
+        totalAudio += a.cues; totalStim += a.stimuli;
+      });
+
+      py += 4;
+      ctx.strokeStyle = 'rgba(200,230,74,0.1)';
+      ctx.beginPath(); ctx.moveTo(panX, py - 6); ctx.lineTo(panX + panW, py - 6); ctx.stroke();
+
+      const resolvedPct = (totalAudio + totalStim) ? (totalAudio / (totalAudio + totalStim) * 100) : 0;
+      ctx.fillStyle = 'rgba(200,230,74,0.5)'; ctx.font = '6px JetBrains Mono, monospace';
+      ctx.fillText(`AUDIO CUES: ${totalAudio}`, panX + 6, py); py += 12;
+      ctx.fillText(`STIMULUS: ${totalStim}`, panX + 6, py); py += 12;
+      ctx.fillStyle = 'rgba(40,180,40,0.85)'; ctx.font = 'bold 7px JetBrains Mono, monospace';
+      ctx.fillText(`RESOLVED BY AUDIO: ${resolvedPct.toFixed(0)}%`, panX + 6, py);
+
+      // Header
+      ctx.fillStyle = ACCENT; ctx.font = 'bold 9px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+      ctx.fillText('VIRTUAL FENCING', 10, 16);
+      ctx.fillStyle = DIM_TEXT; ctx.font = '7px JetBrains Mono, monospace';
+      ctx.fillText('GPS CUE SIMULATION · AUDIO → STIMULUS', 10, 28);
+      ctx.fillStyle = 'rgba(200,230,74,0.4)'; ctx.font = '7px JetBrains Mono, monospace'; ctx.textAlign = 'right';
+      ctx.fillText('5-POINT PASTURE BOUNDARY', w - 10, 16);
+
+      raf = requestAnimationFrame(draw);
+    }
+
+    draw();
+    return () => cancelAnimationFrame(raf);
+  }
+
   /* ── Init all visuals when canvas is in viewport ── */
   function initAll() {
     const entries = [
       { id: 'canvas-proj-1', fn: initVisual1 },
       { id: 'canvas-proj-2', fn: initVisual2 },
       { id: 'canvas-proj-3', fn: initVisual3 },
+      { id: 'canvas-proj-4', fn: initVisual4 },
     ];
 
     entries.forEach(({ id, fn }) => {
