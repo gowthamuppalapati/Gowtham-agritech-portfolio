@@ -20,22 +20,23 @@
 <nav class="sp-nav">
   <a href="index.html" class="sp-back">← Back to Portfolio</a>
   <div class="sp-logo">DairyOS</div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:rgba(200,230,74,0.4);">IDEA REFINEMENT · NOT YET IN DEVELOPMENT</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:rgba(200,230,74,0.4);">IN DEVELOPMENT · MONTH 1 · CORE FOUNDATION</div>
 </nav>
 
 <!-- ── Hero ── -->
 <section class="sp-hero">
-  <div class="sp-hero-badge">STARTUP CONCEPT · 2026 · IDEA REFINEMENT PHASE</div>
+  <div class="sp-hero-badge">STARTUP · IN ACTIVE DEVELOPMENT · PROTOTYPE STAGE</div>
   <h1>DairyOS —<br><span class="hl">Smart Herd</span><br><span class="ol">Intelligence.</span></h1>
   <p class="sp-hero-sub">
     A real-time, zero-manual-entry monitoring platform for dairy farms with 100–500 cows.
     Every cow wears an RFID ear tag. IoT collar sensors stream vitals continuously.
     The platform correlates all signals and alerts the farmer before illness becomes visible —
-    catching mastitis on Day 1 instead of Day 4.
+    catching mastitis on Day 1 instead of Day 4. Delivered as a mobile-first Progressive Web App —
+    farmers install it on their phone like a native app and get a push notification the instant a pattern is confirmed.
   </p>
   <div style="margin-top:28px;display:flex;gap:24px;flex-wrap:wrap;">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(200,230,74,0.6);">TARGET · 100–500 COW FARMS</div>
-    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(200,230,74,0.6);">MARKET · $2.5B · 8% CAGR</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(200,230,74,0.6);">TARGET · 100–500 COW FARMS · GERMANY/EU (GDPR)</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(200,230,74,0.6);">PRIMARY KPI · ALERT CONFIRMATION RATE &gt; 70%</div>
     <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(200,230,74,0.6);">SAVING · €180+ PER DETECTED INCIDENT</div>
   </div>
 </section>
@@ -80,6 +81,12 @@
   <section class="sp-section">
     <div class="sp-sec-num">02 — PHYSICAL LAYER</div>
     <h2 class="sp-sec-title">What Is Installed on the Farm</h2>
+    <div class="sp-differentiator" style="margin-bottom:32px;">
+      <div class="sp-diff-label">HARDWARE TIERS</div>
+      <div class="sp-diff-body">
+        <strong style="color:var(--accent)">Tier 0 — CSV upload, zero hardware cost</strong> — every modern parlour already exports milk yield to CSV. Farmers see value from day one with nothing to buy or install, removing the #1 sales objection. <strong style="color:var(--accent)">Tier 1</strong> — the full IoT layer below — is the upsell once ROI is proven.
+      </div>
+    </div>
     <div class="sp-device-grid">
       <div class="sp-device">
         <div class="sp-device-letter">A</div>
@@ -141,32 +148,47 @@
         <strong style="color:var(--accent)">Cross-module correlation engine</strong> — milk drop + fever spike + reduced movement = mastitis alert on day 1. No single-signal system catches this alone. This is the platform's core intelligence advantage over every existing tool.
       </div>
     </div>
+    <div class="sp-differentiator" style="margin-top:2px;">
+      <div class="sp-diff-label">SELF-TUNING</div>
+      <div class="sp-diff-body">
+        <strong style="color:var(--accent)">Every Confirm / Dismiss makes it smarter</strong> — confirming an alert tightens that cow's signal thresholds 5%, catching the next episode earlier. Dismissing a false alarm loosens them 10%, cutting noise. Thresholds are clamped between 0.5×–2.0× baseline, so each cow's model calibrates to her individually over time.
+      </div>
+    </div>
   </section>
 
   <!-- 04 Intelligence -->
   <section class="sp-section">
     <div class="sp-sec-num">04 — DISEASE PATTERNS</div>
     <h2 class="sp-sec-title">What the Correlation Engine Detects</h2>
+    <p style="color:var(--text-dim);font-size:13px;line-height:1.8;max-width:680px;margin:0 0 32px;">
+      The most important rule in the system: <strong style="color:var(--accent)">an alert only fires when 2 or more signal flags are active on the same cow at once.</strong>
+      Single-signal alerts would be noise — multi-signal correlation is what keeps the confirmation rate above 70%.
+      New cows aren't left blind either — a <strong style="color:var(--accent)">3-layer baseline</strong> (population → herd → individual) gives every animal a working baseline from day one, tightening to her own 14-day rolling average as data accumulates.
+    </p>
     <div class="sp-phases">
       <div class="sp-phase">
-        <div class="sp-phase-num"><div class="sp-phase-tag">MASTITIS</div><div class="sp-phase-weeks">Most common</div></div>
+        <div class="sp-phase-num"><div class="sp-phase-tag">MASTITIS</div><div class="sp-phase-weeks">87% confidence · Most common</div></div>
         <div class="sp-phase-body"><div class="sp-phase-title">Milk drop + fever + reduced movement</div><div class="sp-phase-desc">Common in early lactation. Milk yield falls 20–40%, temperature spikes above 39.5°C, activity drops. Cross-signal combination detected Day 1 — treatment cost €20 vs €200+ on Day 5.</div></div>
       </div>
       <div class="sp-phase">
-        <div class="sp-phase-num"><div class="sp-phase-tag">HEAT STRESS</div><div class="sp-phase-weeks">Summer peak</div></div>
+        <div class="sp-phase-num"><div class="sp-phase-tag">HEAT STRESS</div><div class="sp-phase-weeks">78% confidence · Summer peak</div></div>
         <div class="sp-phase-body"><div class="sp-phase-title">High temp + high movement + reduced milk</div><div class="sp-phase-desc">Peaks in summer afternoons. Body temperature elevated, restless movement spike, milk yield drops. Triggers cooling system alert or schedule change recommendation.</div></div>
       </div>
       <div class="sp-phase">
-        <div class="sp-phase-num"><div class="sp-phase-tag">LAMENESS</div><div class="sp-phase-weeks">Gradual onset</div></div>
+        <div class="sp-phase-num"><div class="sp-phase-tag">LAMENESS</div><div class="sp-phase-weeks">72% confidence · Gradual onset</div></div>
         <div class="sp-phase-body"><div class="sp-phase-title">Reduced movement + long lying + unchanged milk</div><div class="sp-phase-desc">Subtle early signal — cow lies more than usual, step count drops, but milk yield not yet affected. Combined pattern detects lameness weeks before it becomes visually obvious.</div></div>
       </div>
       <div class="sp-phase">
-        <div class="sp-phase-num"><div class="sp-phase-tag">OESTRUS</div><div class="sp-phase-weeks">Breeding signal</div></div>
+        <div class="sp-phase-num"><div class="sp-phase-tag">OESTRUS</div><div class="sp-phase-weeks">81% confidence · Breeding signal</div></div>
         <div class="sp-phase-body"><div class="sp-phase-title">Increased movement + reduced milk + reduced rumination</div><div class="sp-phase-desc">A breeding opportunity, not an illness. Movement spike of 60%+ above baseline with concurrent milk and rumination drop. Farmer notified to arrange insemination at optimal time.</div></div>
       </div>
       <div class="sp-phase">
-        <div class="sp-phase-num"><div class="sp-phase-tag">KETOSIS</div><div class="sp-phase-weeks">Post-calving</div></div>
+        <div class="sp-phase-num"><div class="sp-phase-tag">KETOSIS</div><div class="sp-phase-weeks">74% confidence · Post-calving</div></div>
         <div class="sp-phase-body"><div class="sp-phase-title">Reduced appetite + reduced milk + low movement</div><div class="sp-phase-desc">Post-calving metabolic issue. Feed consumption drops, milk yield declines, activity low. System cross-checks calving date in profile to prioritise alert for recently calved cows.</div></div>
+      </div>
+      <div class="sp-phase">
+        <div class="sp-phase-num"><div class="sp-phase-tag">HYPOTHERMIA</div><div class="sp-phase-weeks">69% confidence · Cold-weather risk</div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">Reduced movement + falling body temperature</div><div class="sp-phase-desc">Rare but serious — often follows a difficult calving or extreme cold exposure. Movement drops while core temperature falls below baseline instead of spiking. Triggers an immediate-physical-check recommendation.</div></div>
       </div>
     </div>
   </section>
@@ -175,6 +197,9 @@
   <section class="sp-section">
     <div class="sp-sec-num">05 — DASHBOARD</div>
     <h2 class="sp-sec-title">What the Farm Manager Sees</h2>
+    <p style="color:var(--text-dim);font-size:13px;line-height:1.8;max-width:680px;margin:0 0 32px;">
+      Farmers log in with a Farm Code (e.g. <code style="color:var(--accent);background:rgba(200,230,74,0.08);padding:1px 6px;border-radius:3px;">FARM-DE-2047</code>) plus a 6-digit passcode they set on first use — no email, no password to forget.
+    </p>
     <div class="sp-dash-mockup">
       <!-- Nav -->
       <div class="sdm-nav">
@@ -281,15 +306,15 @@
       </div>
       <div class="sp-tech-col">
         <div class="sp-tech-col-title">APPLICATION</div>
-        <div class="sp-tech-item">React + Recharts dashboard</div>
+        <div class="sp-tech-item">React + Vite PWA — installable, mobile-first</div>
         <div class="sp-tech-item">Node.js + Express API</div>
         <div class="sp-tech-item">Socket.io WebSocket</div>
         <div class="sp-tech-item">PostgreSQL unified store</div>
       </div>
       <div class="sp-tech-col">
         <div class="sp-tech-col-title">DELIVERY</div>
-        <div class="sp-tech-item">Twilio — WhatsApp bot</div>
-        <div class="sp-tech-item">Firebase FCM push</div>
+        <div class="sp-tech-item">Firebase Cloud Messaging — push notifications</div>
+        <div class="sp-tech-item">Chosen over WhatsApp — free, built-in feedback loop</div>
         <div class="sp-tech-item">PDF report generation</div>
         <div class="sp-tech-item">Docker Compose deploy</div>
       </div>
@@ -303,30 +328,26 @@
     <div class="sp-status-banner">
       <div class="sp-status-dot"></div>
       <div>
-        <div style="font-size:15px;font-weight:700;margin-bottom:8px">Idea Refinement Phase — Not Yet in Development</div>
+        <div style="font-size:15px;font-weight:700;margin-bottom:8px">In Active Development — Month 1: Core Foundation</div>
         <div style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.8">
-          This concept is still being refined — researching the market, talking to farmers, validating assumptions, and strengthening the research questions before committing to build.
+          The full stack is built and running end to end — MQTT broker, TimescaleDB, the Python correlation engine, the Node/Prisma API, and the React PWA. Farm-Code + passcode authentication, the full database schema, and a 100-cow seeded dataset are complete and working.
           The SoundHooves project at Uni. Kassel gave direct hands-on experience with the physical farm hardware layer (RFID, RS-232, RPi.GPIO) that underpins this idea.
-          The next step is finding a research supervisor or farm partner to formalise this as a thesis or student research project.
+          Currently finishing Month 1 — TimescaleDB hypertable conversion, CSV upload validation, and onboarding UI — before moving into Month 2's feedback-loop intelligence and push notifications.
         </div>
       </div>
     </div>
     <div class="sp-phases" style="margin-top:2px">
       <div class="sp-phase">
-        <div class="sp-phase-num"><div class="sp-phase-tag" style="color:var(--accent)">PHASE 1</div><div class="sp-phase-weeks"></div></div>
-        <div class="sp-phase-body"><div class="sp-phase-title">Foundation — Herd Management Core</div><div class="sp-phase-desc">Animal profiles, health records, vaccination scheduling, alert engine, basic dashboard. Deployable MVP.</div></div>
+        <div class="sp-phase-num"><div class="sp-phase-tag" style="color:var(--accent)">MONTH 1 · IN PROGRESS</div><div class="sp-phase-weeks">Core Foundation</div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">Foundation — scaffold live, finishing the essentials</div><div class="sp-phase-desc">All 5 services, auth, and the full schema are built and running. Remaining: TimescaleDB hypertable conversion, CSV upload validation, Add-Cow UI, and a shared design system.</div></div>
       </div>
       <div class="sp-phase">
-        <div class="sp-phase-num"><div class="sp-phase-tag">PHASE 2</div><div class="sp-phase-weeks"></div></div>
-        <div class="sp-phase-body"><div class="sp-phase-title">Analytics — Milk Production Module</div><div class="sp-phase-desc">Per-cow yield logging (simulated + real meter integration), trend charts, revenue forecasting, underperformer flags.</div></div>
+        <div class="sp-phase-num"><div class="sp-phase-tag">MONTH 2</div><div class="sp-phase-weeks">Full Feature Set</div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">Intelligence — feedback loop and push alerts</div><div class="sp-phase-desc">Confirm/Dismiss feedback tuning per-cow thresholds, Firebase push notifications, CSV drag-and-drop upload, breeding event tracker, alert history screen.</div></div>
       </div>
       <div class="sp-phase">
-        <div class="sp-phase-num"><div class="sp-phase-tag">PHASE 3</div><div class="sp-phase-weeks"></div></div>
-        <div class="sp-phase-body"><div class="sp-phase-title">Intelligence — IoT Pipeline and Anomaly Detection</div><div class="sp-phase-desc">MQTT pipeline, simulated sensor data, multi-signal correlation model, WhatsApp alert bot. Real hardware integration if farm access secured.</div></div>
-      </div>
-      <div class="sp-phase">
-        <div class="sp-phase-num"><div class="sp-phase-tag">PHASE 4</div><div class="sp-phase-weeks"></div></div>
-        <div class="sp-phase-body"><div class="sp-phase-title">Validation — Pilot Farm Deployment</div><div class="sp-phase-desc">Deploy to one real farm (university research farm or local partner), collect real data, measure detection accuracy vs manual observation.</div></div>
+        <div class="sp-phase-num"><div class="sp-phase-tag">MONTH 3</div><div class="sp-phase-weeks">Farm-Ready</div></div>
+        <div class="sp-phase-body"><div class="sp-phase-title">Validation — pilot deployment</div><div class="sp-phase-desc">VPS deployment with SSL, automated daily backups, OWASP security hardening, and a full end-to-end farmer scenario test before handing DairyOS to a real farm.</div></div>
       </div>
     </div>
   </section>
@@ -336,9 +357,9 @@
 <!-- CTA -->
 <section class="sp-cta">
   <h2>Interested in<br><span class="hl">Collaborating?</span></h2>
-  <p>Looking for a research supervisor, farm pilot partner, or anyone passionate about making dairy farming smarter. This idea needs the right people to become real.</p>
+  <p>Looking for a pilot farm partner in Germany or the EU to validate DairyOS with real herd data — or just want to talk about precision dairy farming.</p>
   <div class="sp-cta-btns">
-    <a href="mailto:gowthamu1622@gmail.com" class="sp-cta-btn solid">Get in Touch →</a>
+    <a href="mailto:gowthamuppalapati21@gmail.com" class="sp-cta-btn solid">Get in Touch →</a>
     <a href="index.html" class="sp-cta-btn outline">← Back to Portfolio</a>
   </div>
 </section>
@@ -349,7 +370,8 @@
   <span>Kassel, Germany</span>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/cursor.js"></script>
-<script src="js/startup-visual.js"></script>
+<script src="js/dairyos-farm-3d.js"></script>
 </body>
 </html>
