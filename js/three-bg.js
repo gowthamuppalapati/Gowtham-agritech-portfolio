@@ -105,103 +105,7 @@
   scene.add(new THREE.Points(cropGeo, cropMat));
 
   // ══════════════════════════════════════════════════
-  //  3. IoT SENSOR NODES  (sides of field, varying depth)
-  // ══════════════════════════════════════════════════
-  const SENSORS = [
-    { pos: [-18,  0,   0] },
-    { pos: [ 22,  0,  -8] },
-    { pos: [-24,  0, -20] },
-    { pos: [ 16,  0, -30] },
-    { pos: [-14,  0, -45] },
-    { pos: [ 28,  0, -18] },
-    { pos: [ -9,  0, -60] },
-    { pos: [ 20,  0, -55] },
-  ];
-
-  const sensorGroup = new THREE.Group();
-  scene.add(sensorGroup);
-  const pulseRings = [];
-
-  SENSORS.forEach(({ pos }, idx) => {
-    const [x, y, z] = pos;
-
-    // Node sphere
-    const node = new THREE.Mesh(
-      new THREE.SphereGeometry(0.28, 8, 8),
-      new THREE.MeshBasicMaterial({ color: 0xc8e64a })
-    );
-    node.position.set(x, y, z);
-    sensorGroup.add(node);
-
-    // Antenna pole
-    const antGeo = new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(x, y, z),
-      new THREE.Vector3(x, y + 4, z)
-    ]);
-    sensorGroup.add(new THREE.Line(antGeo,
-      new THREE.LineBasicMaterial({ color: 0xc8e64a, transparent: true, opacity: 0.55 })
-    ));
-
-    // Antenna tip
-    const tip = new THREE.Mesh(
-      new THREE.SphereGeometry(0.09, 6, 6),
-      new THREE.MeshBasicMaterial({ color: 0xffffff })
-    );
-    tip.position.set(x, y + 4, z);
-    sensorGroup.add(tip);
-
-    // Ground pulse ring
-    const ringA = new THREE.Mesh(
-      new THREE.RingGeometry(0.4, 0.6, 18),
-      new THREE.MeshBasicMaterial({ color: 0xc8e64a, transparent: true, opacity: 0.5, side: THREE.DoubleSide })
-    );
-    ringA.position.set(x, y + 0.02, z);
-    ringA.rotation.x = -Math.PI / 2;
-    sensorGroup.add(ringA);
-    pulseRings.push({ mesh: ringA, phase: (idx / SENSORS.length) * Math.PI * 2 });
-
-    const ringB = new THREE.Mesh(
-      new THREE.RingGeometry(0.9, 1.1, 18),
-      new THREE.MeshBasicMaterial({ color: 0xc8e64a, transparent: true, opacity: 0.2, side: THREE.DoubleSide })
-    );
-    ringB.position.set(x, y + 0.03, z);
-    ringB.rotation.x = -Math.PI / 2;
-    sensorGroup.add(ringB);
-    pulseRings.push({ mesh: ringB, phase: (idx / SENSORS.length) * Math.PI * 2 + 1 });
-  });
-
-  // ══════════════════════════════════════════════════
-  //  4. DATA NETWORK — connection lines + moving packets
-  // ══════════════════════════════════════════════════
-  const HUB = new THREE.Vector3(0, 5, -10); // relay hub floats in air
-  const lineGroup = new THREE.Group();
-  scene.add(lineGroup);
-  const pulseDots = [];
-
-  SENSORS.forEach(({ pos }) => {
-    const from = new THREE.Vector3(pos[0], pos[1] + 4, pos[2]); // antenna tip
-    lineGroup.add(new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints([from, HUB]),
-      new THREE.LineBasicMaterial({ color: 0xc8e64a, transparent: true, opacity: 0.1 })
-    ));
-    const dot = new THREE.Mesh(
-      new THREE.SphereGeometry(0.12, 6, 6),
-      new THREE.MeshBasicMaterial({ color: 0xc8e64a, transparent: true })
-    );
-    scene.add(dot);
-    pulseDots.push({ mesh: dot, from: from.clone(), to: HUB.clone(), phase: Math.random() * Math.PI * 2 });
-  });
-
-  // Hub node
-  const hubMesh = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.55, 0),
-    new THREE.MeshBasicMaterial({ color: 0xc8e64a, wireframe: true, transparent: true, opacity: 0.8 })
-  );
-  hubMesh.position.copy(HUB);
-  scene.add(hubMesh);
-
-  // ══════════════════════════════════════════════════
-  //  5. AGRICULTURAL DRONE  (flies overhead)
+  //  3. AGRICULTURAL DRONE  (flies overhead)
   // ══════════════════════════════════════════════════
   const droneGroup = new THREE.Group();
   scene.add(droneGroup);
@@ -233,18 +137,18 @@
   pod.position.y = -0.3;
   droneGroup.add(pod);
 
-  droneGroup.add(Object.assign(
-    new THREE.Mesh(
-      new THREE.ConeGeometry(2, 5, 8, 1, true),
-      new THREE.MeshBasicMaterial({ color: 0xc8e64a, transparent: true, opacity: 0.03, wireframe: true, side: THREE.DoubleSide })
-    ),
-    { position: new THREE.Vector3(0, -2.8, 0), rotation: { x: Math.PI } }
-  ));
+  const scanCone = new THREE.Mesh(
+    new THREE.ConeGeometry(2, 5, 8, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xc8e64a, transparent: true, opacity: 0.03, wireframe: true, side: THREE.DoubleSide })
+  );
+  scanCone.position.set(0, -2.8, 0);
+  scanCone.rotation.x = Math.PI;
+  droneGroup.add(scanCone);
 
   droneGroup.position.set(6, 10, 0);
 
   // ══════════════════════════════════════════════════
-  //  6. SATELLITE  (orbit in the sky / upper screen)
+  //  4. SATELLITE  (orbit in the sky / upper screen)
   // ══════════════════════════════════════════════════
   const ORBIT_R    = 45;
   const ORBIT_TILT = Math.PI / 5;
@@ -277,7 +181,7 @@
   scene.add(satGroup);
 
   // ══════════════════════════════════════════════════
-  //  7. ATMOSPHERIC PARTICLES  (fills upper screen)
+  //  5. ATMOSPHERIC PARTICLES  (fills upper screen)
   // ══════════════════════════════════════════════════
   const ATM = 800;
   const atmPos = new Float32Array(ATM * 3);
@@ -322,24 +226,6 @@
     droneGroup.rotation.y = -Math.atan2(Math.cos(dt) * 24, Math.cos(dt*2) * 28);
     propellers.forEach((p, i) => { p.rotation.y = t * 14 + i * 1.5; });
 
-    // Pulse rings expand & fade
-    pulseRings.forEach(({ mesh, phase }) => {
-      const p = Math.sin(t * 1.6 + phase) * 0.5 + 0.5;
-      mesh.scale.set(1 + p * 1.4, 1 + p * 1.4, 1);
-      mesh.material.opacity = 0.5 * (1 - p * 0.9);
-    });
-
-    // Hub spin
-    hubMesh.rotation.y = t * 0.6;
-    hubMesh.rotation.x = t * 0.35;
-
-    // Data packets travel sensor → hub
-    pulseDots.forEach(({ mesh, from, to, phase }) => {
-      const prog = Math.sin(t * 1.3 + phase) * 0.5 + 0.5;
-      mesh.position.lerpVectors(from, to, prog);
-      mesh.material.opacity = Math.sin(prog * Math.PI) * 0.9;
-    });
-
     // Satellite orbit
     const st = t * 0.06;
     satGroup.position.x = ORBIT_R * Math.cos(st);
@@ -349,8 +235,6 @@
 
     // Subtle scroll parallax (field moves slightly as user scrolls)
     fieldGroup.position.z = scrollY * 0.018;
-    sensorGroup.position.z = scrollY * 0.01;
-    lineGroup.position.z   = scrollY * 0.01;
 
     // Camera gentle mouse parallax (keeps looking at horizon)
     camera.position.x += (mouse.x * 4 - camera.position.x) * 0.01;
