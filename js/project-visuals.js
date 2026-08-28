@@ -363,11 +363,10 @@
     );
 
     function ndviColor(v, alpha = 1) {
-      if (v < 0.2)  return `rgba(180,30,30,${alpha})`;   // bare/sick — red
-      if (v < 0.35) return `rgba(210,120,20,${alpha})`;  // weak — orange
-      if (v < 0.5)  return `rgba(200,180,20,${alpha})`;  // moderate — yellow
-      if (v < 0.65) return `rgba(120,180,30,${alpha})`;  // ok — light green
-      return             `rgba(40,130,40,${alpha})`;      // healthy — green
+      if (v < 0.2) return `rgba(180,30,30,${alpha})`;   // bare soil — red
+      if (v < 0.4) return `rgba(210,120,20,${alpha})`;  // weak vegetation — orange
+      if (v < 0.6) return `rgba(200,180,20,${alpha})`;  // moderate vegetation — yellow
+      return            `rgba(40,130,40,${alpha})`;      // healthy vegetation — green
     }
 
     function draw() {
@@ -434,7 +433,7 @@
           }
 
           // ── Weed zone targeting circle ──
-          if (v < 0.35) {
+          if (v < 0.4) {
             const pulse = Math.sin(t * 0.06 + c + r) * 0.5 + 0.5;
             ctx.strokeStyle = `rgba(255,60,60,${0.4 + pulse * 0.4})`;
             ctx.lineWidth = 1.5;
@@ -466,11 +465,10 @@
       // ── NDVI Legend (right side) ──
       const lgX = fieldX + COLS * cellW + 20, lgY = fieldY + 10;
       const lgBands = [
-        { label: '< 0.2', color: 'rgba(180,30,30,0.8)',   text: 'Bare/Sick' },
-        { label: '0.2–0.35', color: 'rgba(210,120,20,0.8)',  text: 'Weed Zone' },
-        { label: '0.35–0.5', color: 'rgba(200,180,20,0.8)', text: 'Moderate' },
-        { label: '0.5–0.65', color: 'rgba(120,180,30,0.8)', text: 'Good' },
-        { label: '> 0.65',  color: 'rgba(40,130,40,0.8)',   text: 'Healthy' },
+        { label: '< 0.2',   color: 'rgba(180,30,30,0.8)',  text: 'Bare Soil' },
+        { label: '0.2–0.4', color: 'rgba(210,120,20,0.8)', text: 'Weak · Weed Zone' },
+        { label: '0.4–0.6', color: 'rgba(200,180,20,0.8)', text: 'Moderate' },
+        { label: '> 0.6',   color: 'rgba(40,130,40,0.8)',  text: 'Healthy' },
       ];
       lgBands.forEach(({ label, color, text }, i) => {
         const ly = lgY + i * 24;
@@ -901,6 +899,162 @@
     return () => cancelAnimationFrame(raf);
   }
 
+  /* ────────────────────────────────────────────────────
+     VISUAL 5 — BeetleBot Dataset Capture & Annotation
+     Shows: crop row scanned under cycling multi-light
+     illumination (white/red/blue/green), insect capture
+     + LabelMe-style annotation boxes, live dataset stats
+  ──────────────────────────────────────────────────── */
+  function initVisual5(canvas) {
+    let { ctx, w, h } = dpr(canvas);
+    let t = 0;
+    let raf;
+
+    const sceneX = w * 0.04, sceneY = h * 0.10;
+    const sceneW = w * 0.62, sceneH = h * 0.8;
+    const panX = sceneX + sceneW + 14, panW = w - panX - 10;
+
+    const LIGHTS = [
+      { name: 'WHITE', col: 'rgba(255,255,255,0.9)', glow: 'rgba(255,255,255,0.05)' },
+      { name: 'RED',   col: 'rgba(255,60,60,0.9)',   glow: 'rgba(255,60,60,0.07)' },
+      { name: 'BLUE',  col: 'rgba(70,130,255,0.9)',  glow: 'rgba(70,130,255,0.07)' },
+      { name: 'GREEN', col: 'rgba(90,220,90,0.9)',   glow: 'rgba(90,220,90,0.07)' },
+    ];
+    const CYCLE = 130; // frames per light channel
+
+    const leaves = Array.from({ length: 24 }, () => ({
+      x: sceneX + Math.random() * sceneW,
+      y: sceneY + sceneH * 0.35 + Math.random() * sceneH * 0.55,
+      r: 8 + Math.random() * 10,
+      rot: Math.random() * Math.PI,
+    }));
+
+    const insects = [
+      { x: sceneX + sceneW * 0.28, y: sceneY + sceneH * 0.55, pest: true,  label: 'A-CPB' },
+      { x: sceneX + sceneW * 0.52, y: sceneY + sceneH * 0.68, pest: false, label: 'A-Ladybird' },
+      { x: sceneX + sceneW * 0.74, y: sceneY + sceneH * 0.5,  pest: true,  label: 'L-CPB' },
+    ];
+
+    let imagesCaptured = 0, instancesLabeled = 0, lastCaptureCycle = -1;
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#040804';
+      ctx.fillRect(0, 0, w, h);
+
+      const lightIdx = Math.floor(t / CYCLE) % LIGHTS.length;
+      const light = LIGHTS[lightIdx];
+
+      ctx.fillStyle = light.glow;
+      ctx.fillRect(sceneX, sceneY, sceneW, sceneH);
+      ctx.strokeStyle = 'rgba(200,230,74,0.15)'; ctx.lineWidth = 1;
+      ctx.strokeRect(sceneX, sceneY, sceneW, sceneH);
+
+      // Robot chassis rail + light strip along the top
+      ctx.fillStyle = 'rgba(220,215,190,0.12)';
+      ctx.fillRect(sceneX, sceneY, sceneW, sceneH * 0.14);
+      ctx.fillStyle = light.col;
+      ctx.fillRect(sceneX + 6, sceneY + sceneH * 0.12, sceneW - 12, 3);
+
+      leaves.forEach(l => {
+        ctx.save();
+        ctx.translate(l.x, l.y);
+        ctx.rotate(l.rot);
+        ctx.fillStyle = lightIdx === 3 ? 'rgba(120,230,120,0.5)' : 'rgba(60,140,60,0.4)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, l.r, l.r * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Capture flash — once per light-channel cycle
+      const framesIntoChannel = t % CYCLE;
+      const capturing = framesIntoChannel < 14;
+      const cycleIdx = Math.floor(t / CYCLE);
+      if (capturing && cycleIdx !== lastCaptureCycle) {
+        lastCaptureCycle = cycleIdx;
+        imagesCaptured++;
+      }
+      if (capturing) {
+        const flashP = 1 - framesIntoChannel / 14;
+        ctx.strokeStyle = `rgba(255,255,255,${flashP * 0.8})`;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(sceneX + 3, sceneY + 3, sceneW - 6, sceneH - 6);
+      }
+
+      // Insects + LabelMe-style annotation boxes
+      insects.forEach((ins, i) => {
+        ctx.fillStyle = ins.pest ? 'rgba(255,80,60,0.9)' : 'rgba(120,220,255,0.9)';
+        ctx.beginPath();
+        ctx.ellipse(ins.x, ins.y, 4, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const period = 220;
+        const localT = (t + i * 70) % period;
+        if (localT < 50) {
+          const p = localT / 50;
+          const bw = 22, bh = 18;
+          ctx.strokeStyle = 'rgba(200,230,74,0.9)'; ctx.lineWidth = 1.2;
+          ctx.setLineDash([3, 2]);
+          ctx.strokeRect(ins.x - bw / 2, ins.y - bh / 2, bw * Math.min(1, p * 2), bh * Math.min(1, p * 2));
+          ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(200,230,74,0.8)'; ctx.font = 'bold 6px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+          ctx.fillText(ins.label, ins.x - bw / 2, ins.y - bh / 2 - 3);
+          if (Math.floor(localT) === 49 && !ins._counted) { ins._counted = true; instancesLabeled++; }
+        } else {
+          ins._counted = false;
+        }
+      });
+
+      ctx.fillStyle = ACCENT; ctx.font = 'bold 9px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+      ctx.fillText('BEETLEBOT — DATASET CAPTURE', 10, 16);
+      ctx.fillStyle = DIM_TEXT; ctx.font = '7px JetBrains Mono, monospace';
+      ctx.fillText('MULTI-LIGHT IMAGING · LABELME ANNOTATION', 10, 28);
+
+      // Right data panel
+      ctx.fillStyle = 'rgba(200,230,74,0.02)';
+      ctx.strokeStyle = 'rgba(200,230,74,0.1)'; ctx.lineWidth = 1;
+      ctx.fillRect(panX, sceneY, panW, sceneH);
+      ctx.strokeRect(panX, sceneY, panW, sceneH);
+
+      let py = sceneY + 16;
+      ctx.fillStyle = ACCENT; ctx.font = 'bold 7px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+      ctx.fillText('DATASET BUILDER', panX + 6, py); py += 14;
+      ctx.strokeStyle = 'rgba(200,230,74,0.1)';
+      ctx.beginPath(); ctx.moveTo(panX, py - 4); ctx.lineTo(panX + panW, py - 4); ctx.stroke();
+      py += 6;
+
+      ctx.fillStyle = 'rgba(200,230,74,0.5)'; ctx.font = '6px JetBrains Mono, monospace';
+      ctx.fillText('LIGHT CHANNEL', panX + 6, py); py += 12;
+      ctx.fillStyle = light.col; ctx.font = 'bold 8px JetBrains Mono, monospace';
+      ctx.fillText('● ' + light.name, panX + 6, py); py += 18;
+
+      ctx.fillStyle = 'rgba(200,230,74,0.5)'; ctx.font = '6px JetBrains Mono, monospace';
+      ctx.fillText('IMAGES CAPTURED', panX + 6, py); py += 12;
+      ctx.fillStyle = WHITE; ctx.font = 'bold 10px JetBrains Mono, monospace';
+      ctx.fillText(String(imagesCaptured), panX + 6, py); py += 18;
+
+      ctx.fillStyle = 'rgba(200,230,74,0.5)'; ctx.font = '6px JetBrains Mono, monospace';
+      ctx.fillText('INSTANCES LABELED', panX + 6, py); py += 12;
+      ctx.fillStyle = ACCENT; ctx.font = 'bold 10px JetBrains Mono, monospace';
+      ctx.fillText(String(instancesLabeled), panX + 6, py); py += 22;
+
+      ctx.strokeStyle = 'rgba(200,230,74,0.1)';
+      ctx.beginPath(); ctx.moveTo(panX, py - 8); ctx.lineTo(panX + panW, py - 8); ctx.stroke();
+
+      ctx.fillStyle = 'rgba(200,230,74,0.45)'; ctx.font = '6px JetBrains Mono, monospace';
+      ctx.fillText('TOOL: LabelMe', panX + 6, py); py += 12;
+      ctx.fillText('CLASSES: 8 · life-stage aware', panX + 6, py); py += 12;
+      ctx.fillText('CPB · Ladybird · Aphid', panX + 6, py);
+
+      t++;
+      raf = requestAnimationFrame(draw);
+    }
+
+    draw();
+    return () => cancelAnimationFrame(raf);
+  }
+
   /* ── Init all visuals when canvas is in viewport ── */
   function initAll() {
     const entries = [
@@ -908,6 +1062,7 @@
       { id: 'canvas-proj-2', fn: initVisual2 },
       { id: 'canvas-proj-3', fn: initVisual3 },
       { id: 'canvas-proj-4', fn: initVisual4 },
+      { id: 'canvas-proj-5', fn: initVisual5 },
     ];
 
     entries.forEach(({ id, fn }) => {
