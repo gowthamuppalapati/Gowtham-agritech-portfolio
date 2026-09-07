@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="0; url=index.html">
   <title>DairyOS — Smart Herd Intelligence Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +15,15 @@
 </head>
 <body>
 
+<!-- This page is hidden (not deleted) — kept private for now.
+     It redirects to the homepage; the full original page is preserved
+     byte-for-byte inside the <template> below (inert: doesn't render,
+     doesn't run). Remove the redirect meta tag + this wrapper to restore. -->
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#000;color:#666;font-family:monospace;font-size:13px;">
+  <a href="index.html" style="color:#c8e64a;text-decoration:none;">← Back to Portfolio</a>
+</div>
+
+<template id="hidden-startup-content">
 <div class="cursor-follower" id="cursor"></div>
 <div class="cursor-dot" id="cursorDot"></div>
 
@@ -373,5 +384,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/cursor.js"></script>
 <script src="js/dairyos-farm-3d.js"></script>
+</template>
 </body>
 </html>
