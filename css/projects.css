@@ -15,6 +15,18 @@
   margin-top: 64px;
 }
 
+/* ── Subsection divider within the list ── */
+.projects-subheading {
+  margin: 40px 0 6px;
+  padding: 0 4px;
+}
+.projects-subheading .section-label { margin-bottom: 8px; }
+.subheading-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  max-width: 480px;
+}
+
 /* ── Single Project Card ── */
 .project-item {
   display: grid;
@@ -47,13 +59,6 @@
 .project-canvas {
   width: 100%;
   height: 100%;
-  display: block;
-}
-
-.project-visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   display: block;
 }
 

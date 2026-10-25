@@ -25,6 +25,189 @@
   }
 
   /* ────────────────────────────────────────────────────
+     VISUAL 0 — Field Intelligence Crop Monitoring Platform
+     Shows: live data-freshness badges, platform stat tiles,
+     and an animated seasonal NDVI curve with a growing
+     uncertainty band and Sentinel-2 / Landsat day markers
+  ──────────────────────────────────────────────────── */
+  function initVisual0(canvas) {
+    let { ctx, w, h } = dpr(canvas);
+    let t = 0;
+    let raf;
+
+    const LANDSAT = 'rgba(80,150,255,0.9)';
+    const CYCLE = 640; // frames for one full seasonal sweep
+
+    // Stylized seasonal NDVI knots (Jan..Dec) — illustrative, not a specific field
+    const knots = [0.42, 0.48, 0.55, 0.72, 0.88, 0.93, 0.78, 0.28, 0.20, 0.22, 0.55, 0.68];
+    function ndviAt(frac) {
+      const pos = ((frac % 1) + 1) % 1 * 12;
+      const i0 = Math.floor(pos) % 12, i1 = (i0 + 1) % 12;
+      const f = pos - Math.floor(pos);
+      const ease = (1 - Math.cos(f * Math.PI)) / 2;
+      return knots[i0] * (1 - ease) + knots[i1] * ease;
+    }
+    function bandAt(frac) {
+      const pos = ((frac % 1) + 1) % 1 * 12;
+      const i0 = Math.floor(pos) % 12;
+      return (i0 <= 1 || i0 >= 10) ? 0.1 : 0.04;
+    }
+
+    // Deterministic scatter of satellite-day markers along the season
+    const markers = Array.from({ length: 42 }, (_, i) => {
+      const frac = (i / 42 + (i * 0.618) % (1 / 42)) % 1;
+      return {
+        frac,
+        landsat: i % 3 === 0,
+        jitter: (Math.sin(i * 12.9) * 0.5) * 0.04,
+      };
+    }).sort((a, b) => a.frac - b.frac);
+
+    const MONTHS = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#040804';
+      ctx.fillRect(0, 0, w, h);
+
+      // ── Header ──
+      ctx.fillStyle = ACCENT; ctx.font = 'bold 9px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+      ctx.fillText('FIELD INTELLIGENCE', 10, 16);
+      ctx.fillStyle = DIM_TEXT; ctx.font = '7px JetBrains Mono, monospace';
+      ctx.fillText('SENTINEL-1/2 + LANDSAT · 10M GRID · DAILY REFRESH', 10, 28);
+      const blinkOn = Math.floor(t / 30) % 2 === 0;
+      ctx.fillStyle = blinkOn ? 'rgba(60,210,60,0.9)' : 'rgba(60,210,60,0.2)';
+      ctx.beginPath(); ctx.arc(w - 34, 13, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(60,210,60,0.85)'; ctx.font = 'bold 7px JetBrains Mono, monospace'; ctx.textAlign = 'right';
+      ctx.fillText('LIVE', w - 16, 16);
+
+      // ── Data-freshness badges ──
+      const badges = [
+        { name: 'SENTINEL-2', per: 70 },
+        { name: 'SENTINEL-1', per: 85 },
+        { name: 'LANDSAT',    per: 220 },
+        { name: 'WEATHER',    per: 55 },
+      ];
+      const bY = 46;
+      const bW = (w - 20) / badges.length;
+      badges.forEach((b, i) => {
+        const bx = 10 + i * bW;
+        const daysAgo = Math.floor((t + i * 37) % b.per / (b.per / 4));
+        const fresh = daysAgo === 0;
+        ctx.fillStyle = fresh ? ACCENT : 'rgba(200,230,74,0.35)';
+        ctx.beginPath(); ctx.arc(bx + 4, bY, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = fresh ? 'rgba(200,230,74,0.8)' : DIM_TEXT;
+        ctx.font = '6px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+        ctx.fillText(b.name, bx + 9, bY + 2);
+        ctx.fillStyle = fresh ? ACCENT : 'rgba(255,255,255,0.3)';
+        ctx.font = 'bold 6px JetBrains Mono, monospace';
+        ctx.fillText(fresh ? 'today' : `${daysAgo}d ago`, bx + 9, bY + 11);
+      });
+
+      // ── Stat tiles ──
+      const stats = [
+        { v: '28', l: 'REF. FIELDS' },
+        { v: '10m', l: 'GRID RES.' },
+        { v: '3', l: 'ML MODELS' },
+        { v: '100+', l: 'AUTO TESTS' },
+      ];
+      const sY = 68, sH = 30;
+      const sW = (w - 20) / stats.length;
+      stats.forEach((s, i) => {
+        const sx = 10 + i * sW;
+        ctx.fillStyle = 'rgba(200,230,74,0.05)'; ctx.strokeStyle = 'rgba(200,230,74,0.14)'; ctx.lineWidth = 1;
+        ctx.fillRect(sx + 2, sY, sW - 6, sH); ctx.strokeRect(sx + 2, sY, sW - 6, sH);
+        ctx.fillStyle = WHITE; ctx.font = 'bold 11px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(s.v, sx + sW / 2 - 1, sY + 15);
+        ctx.fillStyle = 'rgba(200,230,74,0.4)'; ctx.font = '5px JetBrains Mono, monospace';
+        ctx.fillText(s.l, sx + sW / 2 - 1, sY + 25);
+      });
+
+      // ── Seasonal NDVI chart ──
+      const chX = 14, chY = 112, chW = w - 28, chH = h - chY - 22;
+      const sweep = (t % CYCLE) / CYCLE;
+
+      ctx.strokeStyle = 'rgba(200,230,74,0.4)'; ctx.fillStyle = 'rgba(200,230,74,0.5)';
+      ctx.font = '7px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+      ctx.fillText('CROP GROWTH — NDVI', chX, chY - 6);
+
+      // gridlines
+      ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1;
+      [0, 0.25, 0.5, 0.75, 1].forEach(g => {
+        const gy = chY + chH * (1 - g);
+        ctx.beginPath(); ctx.moveTo(chX, gy); ctx.lineTo(chX + chW, gy); ctx.stroke();
+      });
+
+      // month ticks
+      ctx.fillStyle = DIM_TEXT; ctx.font = '6px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+      MONTHS.forEach((m, i) => ctx.fillText(m, chX + (i + 0.5) / 12 * chW, chY + chH + 10));
+
+      // uncertainty band + curve, drawn up to the sweep position
+      const steps = Math.max(2, Math.floor(sweep * 200));
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const f = (i / 200);
+        const v = ndviAt(f), band = bandAt(f);
+        const x = chX + f * chW, y = chY + chH * (1 - (v + band));
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      for (let i = steps; i >= 0; i--) {
+        const f = (i / 200);
+        const v = ndviAt(f), band = bandAt(f);
+        const x = chX + f * chW, y = chY + chH * (1 - (v - band));
+        ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(200,230,74,0.08)'; ctx.fill();
+
+      ctx.strokeStyle = ACCENT; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const f = (i / 200);
+        const x = chX + f * chW, y = chY + chH * (1 - ndviAt(f));
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // satellite-day markers revealed by the sweep
+      markers.forEach(m => {
+        if (m.frac > sweep) return;
+        const x = chX + m.frac * chW;
+        const y = chY + chH * (1 - (ndviAt(m.frac) + m.jitter));
+        if (m.landsat) {
+          ctx.strokeStyle = LANDSAT; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(255,255,255,0.75)';
+          ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+
+      // sweep line
+      const sx = chX + sweep * chW;
+      ctx.strokeStyle = 'rgba(200,230,74,0.5)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(sx, chY); ctx.lineTo(sx, chY + chH); ctx.stroke();
+
+      // legend
+      ctx.font = '6px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(200,230,74,0.08)'; ctx.fillRect(chX, h - 10, 10, 4);
+      ctx.fillStyle = DIM_TEXT; ctx.fillText('likely range', chX + 14, h - 5);
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.beginPath(); ctx.arc(chX + 92, h - 7, 1.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = DIM_TEXT; ctx.fillText('Sentinel-2 day', chX + 98, h - 5);
+      ctx.strokeStyle = LANDSAT; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(chX + 180, h - 7, 2, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = DIM_TEXT; ctx.fillText('Landsat day', chX + 186, h - 5);
+
+      t++;
+      raf = requestAnimationFrame(draw);
+    }
+
+    draw();
+    return () => cancelAnimationFrame(raf);
+  }
+
+  /* ────────────────────────────────────────────────────
      VISUAL 1 — SoundHooves Cattle Lameness Detection
      Real system: RFID gate → light gates → bait → audio
      → NAS → Random Forest / Deep Learning → DigiPlus
@@ -1058,6 +1241,7 @@
   /* ── Init all visuals when canvas is in viewport ── */
   function initAll() {
     const entries = [
+      { id: 'canvas-proj-0', fn: initVisual0 },
       { id: 'canvas-proj-1', fn: initVisual1 },
       { id: 'canvas-proj-2', fn: initVisual2 },
       { id: 'canvas-proj-3', fn: initVisual3 },

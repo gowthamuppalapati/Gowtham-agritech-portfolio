@@ -281,7 +281,7 @@
         <!-- ── PROJECT 0: Field Intelligence ── -->
         <div class="project-item flip reveal">
           <div class="project-visual">
-            <img src="assets/field-intelligence.png" alt="Field Intelligence – field page of a reference field">
+            <canvas id="canvas-proj-0" class="project-canvas"></canvas>
             <span class="visual-number">00</span>
           </div>
           <div class="project-info">
@@ -311,50 +311,14 @@
           </div>
         </div>
 
-        <!-- ── PROJECT 1: Cattle Lameness Detection ── -->
+        <!-- ── PROJECT 1: Weed Pressure Mapping ── -->
         <div class="project-item reveal">
           <div class="project-visual">
-            <canvas id="canvas-proj-1" class="project-canvas"></canvas>
+            <canvas id="canvas-proj-2" class="project-canvas"></canvas>
             <span class="visual-number">01</span>
           </div>
           <div class="project-info">
             <div class="proj-number">PROJECT · 01</div>
-            <div class="proj-tech-row">
-              <span class="proj-tech">Python</span>
-              <span class="proj-tech">Raspberry Pi</span>
-              <span class="proj-tech">FDX-B · RS-232</span>
-              <span class="proj-tech">RPi.GPIO</span>
-              <span class="proj-tech">Multi-threading</span>
-              <span class="proj-tech">RotatingFileHandler</span>
-            </div>
-            <h3 class="proj-title">Trittschall —<br><span class="hl">Lameness Detection</span></h3>
-            <p class="proj-desc">
-              Student Assistant at University of Kassel building the hoof-sound
-              controller for the SoundHooves dairy cow preclinical lameness detection
-              system. Core Python daemon managing FDX-B RFID identification, RS-232
-              serial communication, recording session control, and inter-process
-              coordination via trigger files — ran continuously in a barn environment.
-            </p>
-            <ul class="proj-achievements">
-              <li>Decoded the proprietary FDX-B RFID frame format byte-by-byte — detecting handshake sequences (<code>0x5309B1</code>), extracting 15-digit animal IDs, and monitoring 30-second keep-alive timeouts to detect antenna disconnection</li>
-              <li>Reimplemented <code>get_serial_port</code> with structured error logging and automatic RS-232 crash recovery — system self-reconnects on port loss and resumes animal identification without any manual intervention</li>
-              <li>Built a continuous RFID reading loop with guard functions protecting register operations against race conditions in a multi-threaded daemon alongside GPIO interrupt handlers and the recording pipeline</li>
-              <li>Migrated all hardcoded runtime parameters into <code>recording_control.conf</code> — including <code>REC_COUNT_LINE</code> for the trigger-file recording counter, enabling production tuning without source changes</li>
-            </ul>
-            <div class="proj-links">
-              <span class="proj-tag-label">// SoundHooves · Uni. Kassel · ✓ Completed</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── PROJECT 2: Weed Pressure Mapping ── -->
-        <div class="project-item flip reveal">
-          <div class="project-visual">
-            <canvas id="canvas-proj-2" class="project-canvas"></canvas>
-            <span class="visual-number">02</span>
-          </div>
-          <div class="project-info">
-            <div class="proj-number">PROJECT · 02</div>
             <div class="proj-tech-row">
               <span class="proj-tech">Python</span>
               <span class="proj-tech">Sentinel-2</span>
@@ -365,32 +329,32 @@
             </div>
             <h3 class="proj-title">Satellite Weed<br><span class="hl">Pressure Mapping</span></h3>
             <p class="proj-desc">
-              A geospatial remote sensing pipeline that processes Sentinel-2
-              multispectral imagery to flag weed-suspicion zones across
-              arable fields and convert them into a spray-priority map —
-              supporting targeted herbicide application over blanket spraying.
+              weedscout — a geospatial tool that turns free Sentinel-2 imagery into
+              within-field scouting-priority maps, flagging zones that consistently
+              underperform their own crop across a season so field walks start
+              where they matter most. A scouting map, not a weed detector.
             </p>
             <ul class="proj-achievements">
-              <li>Classified vegetation vigor from Sentinel-2 Red/NIR bands (NDVI &lt; 0.4 = weak vegetation / weed-suspicion zone) fetched via the Microsoft Planetary Computer STAC API — cloud-filtered scene search and AOI clipping, no manual downloads</li>
-              <li>Cleaned the raw classification with connected-component labeling, discarding patches under a pixel-count threshold to remove single-pixel noise before it reached the output</li>
-              <li>Converted the cleaned raster into vector management zones and assigned a three-tier spray priority (High/Medium/Low) per zone by NDVI severity — GeoTIFF and GeoJSON outputs compatible with farm management systems</li>
-              <li>Scoped explicitly as a weed-<em>suspicion</em> signal, not confirmed detection — documented that low NDVI alone can also indicate nutrient deficiency, water stress, or pest damage, so the workflow flags zones for inspection rather than auto-triggering a spray</li>
+              <li>Segmented each field into management units via k-means clustering (k=5, best of 10 runs) on seasonal NDVI curves fetched through the Microsoft Planetary Computer STAC API, merging clusters whose curves don't diverge by at least 0.15 NDVI</li>
+              <li>Flagged persistently underperforming zones with a robust, MAD-based z-score anomaly rule per clear-sky date, gated by cloud cover and growth-stage eligibility, then scored each zone's persistence into three tiers — Scout First / Watch / Normal</li>
+              <li>Validated detection rate on synthetic weak-vigour patches injected into real field series — 92–100% found on calibration fields, 79–81% on 28 held-out fields across 7 German regions — while a random-shift control flagged close to 0% of field area</li>
+              <li>Shipped field-ready outputs (GeoJSON/Shapefile zones, Cloud-Optimized GeoTIFFs, PNG quicklooks, a GPX field-visit kit) and documented plainly that ground validation isn't done yet — low vigor can come from causes other than weeds</li>
             </ul>
             <div class="proj-links">
               <a href="https://github.com/field-intelligence-platform/weedscout" target="_blank" rel="noopener" class="proj-btn">View Code →</a>
-              <span class="proj-tag-label">// Remote Sensing · GIS Pipeline</span>
+              <span class="proj-tag-label">// Remote Sensing · Scouting Priority</span>
             </div>
           </div>
         </div>
 
-        <!-- ── PROJECT 3: Drought Stress Monitoring ── -->
-        <div class="project-item reveal">
+        <!-- ── PROJECT 2: Drought Stress Monitoring ── -->
+        <div class="project-item flip reveal">
           <div class="project-visual">
             <canvas id="canvas-proj-3" class="project-canvas"></canvas>
-            <span class="visual-number">03</span>
+            <span class="visual-number">02</span>
           </div>
           <div class="project-info">
-            <div class="proj-number">PROJECT · 03</div>
+            <div class="proj-number">PROJECT · 02</div>
             <div class="proj-tech-row">
               <span class="proj-tech">Python</span>
               <span class="proj-tech">Sentinel-2</span>
@@ -419,14 +383,14 @@
           </div>
         </div>
 
-        <!-- ── PROJECT 4: Virtual Fencing ── -->
-        <div class="project-item flip reveal">
+        <!-- ── PROJECT 3: Virtual Fencing ── -->
+        <div class="project-item reveal">
           <div class="project-visual">
             <canvas id="canvas-proj-4" class="project-canvas"></canvas>
-            <span class="visual-number">04</span>
+            <span class="visual-number">03</span>
           </div>
           <div class="project-info">
-            <div class="proj-number">PROJECT · 04</div>
+            <div class="proj-number">PROJECT · 03</div>
             <div class="proj-tech-row">
               <span class="proj-tech">Python</span>
               <span class="proj-tech">Shapely</span>
@@ -452,6 +416,48 @@
             <div class="proj-links">
               <a href="https://github.com/gowthamuppalapati/Virtual_Fence_Proj" target="_blank" rel="noopener" class="proj-btn">View Code →</a>
               <span class="proj-tag-label">// Personal R&amp;D · Simulation + RL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── University Projects divider ── -->
+        <div class="projects-subheading reveal">
+          <span class="section-label">// University of Kassel Projects · Me as a Contributor</span>
+          <p class="subheading-desc">Team projects where I owned one defined piece of the system — not solo builds.</p>
+        </div>
+
+        <!-- ── PROJECT 4: Cattle Lameness Detection ── -->
+        <div class="project-item flip reveal">
+          <div class="project-visual">
+            <canvas id="canvas-proj-1" class="project-canvas"></canvas>
+            <span class="visual-number">04</span>
+          </div>
+          <div class="project-info">
+            <div class="proj-number">PROJECT · 04</div>
+            <div class="proj-tech-row">
+              <span class="proj-tech">Python</span>
+              <span class="proj-tech">Raspberry Pi</span>
+              <span class="proj-tech">FDX-B · RS-232</span>
+              <span class="proj-tech">RPi.GPIO</span>
+              <span class="proj-tech">Multi-threading</span>
+              <span class="proj-tech">RotatingFileHandler</span>
+            </div>
+            <h3 class="proj-title">Trittschall —<br><span class="hl">Lameness Detection</span></h3>
+            <p class="proj-desc">
+              Student Assistant at University of Kassel building the hoof-sound
+              controller for the SoundHooves dairy cow preclinical lameness detection
+              system. Core Python daemon managing FDX-B RFID identification, RS-232
+              serial communication, recording session control, and inter-process
+              coordination via trigger files — ran continuously in a barn environment.
+            </p>
+            <ul class="proj-achievements">
+              <li>Decoded the proprietary FDX-B RFID frame format byte-by-byte — detecting handshake sequences (<code>0x5309B1</code>), extracting 15-digit animal IDs, and monitoring 30-second keep-alive timeouts to detect antenna disconnection</li>
+              <li>Reimplemented <code>get_serial_port</code> with structured error logging and automatic RS-232 crash recovery — system self-reconnects on port loss and resumes animal identification without any manual intervention</li>
+              <li>Built a continuous RFID reading loop with guard functions protecting register operations against race conditions in a multi-threaded daemon alongside GPIO interrupt handlers and the recording pipeline</li>
+              <li>Migrated all hardcoded runtime parameters into <code>recording_control.conf</code> — including <code>REC_COUNT_LINE</code> for the trigger-file recording counter, enabling production tuning without source changes</li>
+            </ul>
+            <div class="proj-links">
+              <span class="proj-tag-label">// SoundHooves · Uni. Kassel · ✓ Completed</span>
             </div>
           </div>
         </div>
@@ -679,20 +685,6 @@
       </div>
 
       <div class="experience-list">
-        <div class="exp-item reveal">
-          <div class="exp-year">Oct 2025 — Present</div>
-          <div>
-            <h3 class="exp-role">M.Sc. Sustainable International Agriculture</h3>
-            <div class="exp-company">University of Göttingen & University of Kassel — Germany</div>
-            <p class="exp-desc">Moved from India to Germany in 2025 for the Master's; building Field Intelligence alongside my studies.</p>
-            <div class="exp-chips">
-              <span class="exp-chip">Precision Agriculture</span>
-              <span class="exp-chip">Remote Sensing</span>
-              <span class="exp-chip">Crop Monitoring</span>
-            </div>
-          </div>
-        </div>
-
         <div class="exp-item reveal">
           <div class="exp-year">Apr 2026 — Present</div>
           <div>
