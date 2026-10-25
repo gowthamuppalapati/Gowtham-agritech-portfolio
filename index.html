@@ -82,7 +82,7 @@
           <span class="badge-text">Gowtham Uppalapati</span>
         </div>
 
-        <div class="hero-tag">Master’s Student - AgriTech & Digital Farming</div>
+        <div class="hero-tag">Master’s Student – Sustainable International Agriculture</div>
 
         <h1 class="hero-3d-title">
           <span class="title-line outline">BUILDING</span>
@@ -168,7 +168,7 @@
             <div class="card-label">Education</div>
             <h3 class="card-title">M.Sc. Sustainable<br>International Agriculture</h3>
             <p class="card-body">
-              University of Göttingen, Germany — one of Europe's leading
+              University of Göttingen & University of Kassel, Germany — one of Europe's leading
               agricultural research universities. Focused on precision agriculture,
               digital farming, and crop protection technologies.
             </p>
@@ -278,6 +278,39 @@
 
       <div class="projects-list">
 
+        <!-- ── PROJECT 0: Field Intelligence ── -->
+        <div class="project-item flip reveal">
+          <div class="project-visual">
+            <img src="assets/field-intelligence.png" alt="Field Intelligence – field page of a reference field">
+            <span class="visual-number">00</span>
+          </div>
+          <div class="project-info">
+            <div class="proj-number">PROJECT · 00</div>
+            <div class="proj-tech-row">
+              <span class="proj-tech">Python</span>
+              <span class="proj-tech">Sentinel-1/2</span>
+              <span class="proj-tech">LightGBM</span>
+              <span class="proj-tech">FastAPI</span>
+              <span class="proj-tech">React</span>
+              <span class="proj-tech">PostGIS</span>
+            </div>
+            <h3 class="proj-title">Field Intelligence —<br><span class="hl">Crop Monitoring Platform</span></h3>
+            <p class="proj-desc">
+              A crop-monitoring platform that follows every field from tillage to harvest,
+              using free satellite and weather data. Code is private while it is being
+              built; results and screenshots are on LinkedIn.
+            </p>
+            <ul class="proj-achievements">
+              <li>Data engine – Sentinel-2, Sentinel-1 (radar) and Landsat from two catalogues (Planetary Computer, Copernicus Data Space), DWD weather, soil moisture and evapotranspiration; one 10 m grid per field; runs every day on 28 reference fields in Germany</li>
+              <li>Own models, each tested on regions and years it never saw: crop type (LightGBM, 4,500+ parcels, three federal states) 78–91% right and says "unsure" instead of guessing; crop growth (LAI) error 1.04 on measured wheat vs 1.05 for ESA's method; a cloud gap filler (radar + weather fill cloudy days, with calibrated uncertainty bands); a soil map from bare-soil images + terrain (EU LUCAS samples), clay R² 0.47 on unseen 50 km blocks</li>
+              <li>Web app – React, TypeScript, MapLibre, FastAPI, PostGIS; German and English; Linux server with Docker, HTTPS, backups and uptime checks; 100+ automated tests</li>
+            </ul>
+            <div class="proj-links">
+              <span class="proj-tag-label">// Main project · in development · code private</span>
+            </div>
+          </div>
+        </div>
+
         <!-- ── PROJECT 1: Cattle Lameness Detection ── -->
         <div class="project-item reveal">
           <div class="project-visual">
@@ -344,7 +377,7 @@
               <li>Scoped explicitly as a weed-<em>suspicion</em> signal, not confirmed detection — documented that low NDVI alone can also indicate nutrient deficiency, water stress, or pest damage, so the workflow flags zones for inspection rather than auto-triggering a spray</li>
             </ul>
             <div class="proj-links">
-              <a href="https://github.com/gowthamuppalapati/Precision-Weed-Detection-and-Targeted-Spraying" target="_blank" rel="noopener" class="proj-btn">View Code →</a>
+              <a href="https://github.com/field-intelligence-platform/weedscout" target="_blank" rel="noopener" class="proj-btn">View Code →</a>
               <span class="proj-tag-label">// Remote Sensing · GIS Pipeline</span>
             </div>
           </div>
@@ -380,7 +413,7 @@
               <li>Scoped as a single-scene snapshot by design — time-series tracking across a growing season and correlation with rainfall data are the explicitly planned next iteration, not yet built</li>
             </ul>
             <div class="proj-links">
-              <a href="https://github.com/gowthamuppalapati/agri-drought-monitor.qgz" target="_blank" rel="noopener" class="proj-btn">View Code →</a>
+              <a href="https://github.com/gowthamuppalapati/agri-drought-monitor" target="_blank" rel="noopener" class="proj-btn">View Code →</a>
               <span class="proj-tag-label">// Precision Irrigation · Planetary Computer</span>
             </div>
           </div>
@@ -417,7 +450,7 @@
               <li>Shipped a live FastAPI dashboard — click-to-draw fence boundaries, a real-time herd map, and a rule-based natural-language assistant answering plain-English questions about the herd, built as a drop-in swap for a real LLM call later</li>
             </ul>
             <div class="proj-links">
-              <a href="#" class="proj-btn">View Code →</a>
+              <a href="https://github.com/gowthamuppalapati/Virtual_Fence_Proj" target="_blank" rel="noopener" class="proj-btn">View Code →</a>
               <span class="proj-tag-label">// Personal R&amp;D · Simulation + RL</span>
             </div>
           </div>
@@ -647,6 +680,20 @@
 
       <div class="experience-list">
         <div class="exp-item reveal">
+          <div class="exp-year">Oct 2025 — Present</div>
+          <div>
+            <h3 class="exp-role">M.Sc. Sustainable International Agriculture</h3>
+            <div class="exp-company">University of Göttingen & University of Kassel — Germany</div>
+            <p class="exp-desc">Moved from India to Germany in 2025 for the Master's; building Field Intelligence alongside my studies.</p>
+            <div class="exp-chips">
+              <span class="exp-chip">Precision Agriculture</span>
+              <span class="exp-chip">Remote Sensing</span>
+              <span class="exp-chip">Crop Monitoring</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item reveal">
           <div class="exp-year">Apr 2026 — Present</div>
           <div>
             <h3 class="exp-role">Student Assistant</h3>
@@ -743,7 +790,7 @@
               <div class="cg-label">LINKS</div>
               <div class="cg-links-row">
                 <a href="https://github.com/gowthamuppalapati" target="_blank" rel="noopener" class="cg-tag">GitHub ↗</a>
-                <a href="https://gitlab.uni-kassel.de/" target="_blank" rel="noopener" class="cg-tag">GitLab ↗</a>
+                <a href="https://www.linkedin.com/in/gowtham-uppalapati/" target="_blank" rel="noopener" class="cg-tag">LinkedIn ↗</a>
                 <a href="mailto:gowthamuppalapati21@gmail.com" class="cg-tag accent-tag">Send Email ↗</a>
               </div>
             </div>
@@ -762,7 +809,7 @@
          FOOTER
     ════════════════════════════════════════════════ -->
     <footer>
-      <span>© 2024 <span class="footer-accent">AgriDev</span></span>
+      <span>© 2026 <span class="footer-accent">Gowtham Uppalapati</span></span>
       <span>Built with passion &amp; code</span>
       <span>Available for work</span>
     </footer>
